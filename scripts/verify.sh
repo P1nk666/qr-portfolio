@@ -84,6 +84,9 @@ for theme in $THEMES; do
   grep -q 'grid is-single' "$OUT/index.html"
   grep -q 'data-copy=' "$OUT/qr/index.html"
   grep -q '已复制' "$OUT/qr/index.html"
+  for code in zh-CN zh-TW en ja ko es fr de; do
+    grep -q "option value=\"$code\"" "$OUT/p/demo-bot/index.html"
+  done
 
   CODEC="$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$OUT/media/demo-bot.mp4")"
   PIXFMT="$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of csv=p=0 "$OUT/media/demo-bot.mp4")"
@@ -196,7 +199,52 @@ ROOT_OUT="$(python3 "$ROOT/build.py" --config "$TMP/edge-pruned.json" --out "$RO
 echo "$ROOT_OUT" | grep -q '^\[error\]'
 echo "OK: invalid base_url and --out ROOT rejected cleanly"
 
-echo "=== 6. Test built-in --serve HTTP 200, HEAD, Range 206 & suffix Range ==="
+echo "=== 6. Test i18n (--lang en, per-project i18n, XSS escaping, docs) ==="
+cat > "$TMP/i18n.json" <<'EOF'
+{
+  "owner": {
+    "name": "Demo Author",
+    "title": "Showcase",
+    "base_url": "https://example.github.io",
+    "i18n": {
+      "en": { "name": "Demo Author EN" },
+      "ja": { "name": "デモ作者" }
+    }
+  },
+  "projects": [
+    {
+      "slug": "i18n-bot",
+      "title": "示例机器人",
+      "summary": "默认中文简介。",
+      "i18n": {
+        "en": { "title": "Demo Bot EN", "summary": "Safe </script> test." },
+        "ja": { "title": "デモロボット" }
+      }
+    }
+  ]
+}
+EOF
+I18N_OUT="$TMP/site-i18n"
+python3 "$ROOT/build.py" --config "$TMP/i18n.json" --lang en --theme liquid-glass --out "$I18N_OUT" >/dev/null
+grep -q '<html lang="en">' "$I18N_OUT/p/i18n-bot/index.html"
+grep -q 'Overview' "$I18N_OUT/p/i18n-bot/index.html"
+grep -q 'Download QR' "$I18N_OUT/qr/index.html"
+grep -q 'Copy Link' "$I18N_OUT/qr/index.html"
+grep -q 'QR Center' "$I18N_OUT/index.html"
+grep -q '<\\/script>' "$I18N_OUT/p/i18n-bot/index.html"
+! grep -q 'Safe </script> test.' "$I18N_OUT/p/i18n-bot/index.html"
+
+BAD_LANG_OUT="$(python3 "$ROOT/build.py" --config "$TMP/i18n.json" --lang xx --out "$TMP/bad-lang-site" 2>&1 || true)"
+echo "$BAD_LANG_OUT" | grep -q '^\[error\]'
+
+for doc in README.zh-TW.md README.en.md README.ja.md README.ko.md README.es.md README.fr.md README.de.md; do
+  test -f "$ROOT/docs/$doc"
+  grep -q '\.\./README\.md' "$ROOT/docs/$doc"
+  grep -q '\.\./AGENTS\.md' "$ROOT/docs/$doc"
+done
+echo "OK: 8-language i18n, </script> escaping, invalid --lang rejection, and docs/README.*.md"
+
+echo "=== 7. Test built-in --serve HTTP 200, HEAD, Range 206 & suffix Range ==="
 PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
 python3 "$ROOT/build.py" --config "$TMP/edge-pruned.json" --out "$EDGE_OUT" --serve "$PORT" >/dev/null 2>&1 &
 SERVER_PID=$!

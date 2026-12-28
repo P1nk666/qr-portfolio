@@ -59,7 +59,7 @@ body {
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 .pill:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); transform: translateY(-1px); }
-.pill:focus-visible, .card:focus-visible, .glass-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pill:focus-visible, .card:focus-visible, .glass-play:focus-visible, .lang-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .hero-head { text-align: center; margin: 0 auto 12px; }
 .eyebrow {
@@ -130,8 +130,12 @@ body {
 .qr-url { font-size: 0.76rem; color: var(--ink-secondary); word-break: break-all; margin: 10px 0 14px; }
 .qr-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-.foot { margin-top: 12px; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--ink-tertiary); }
+.foot { margin-top: 12px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--ink-tertiary); }
 .foot a { color: var(--ink-tertiary); text-decoration: none; }
+.foot a:hover { color: var(--accent); }
+.foot-sep { opacity: 0.45; }
+.lang-select { background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 0.94em; padding: 2px 7px; cursor: pointer; }
+.lang-select option { color: #eef7ff; background: #0b1f34; }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass, .pill { background: #0b1f34; }

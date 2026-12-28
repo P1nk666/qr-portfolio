@@ -21,6 +21,307 @@ THEMES_DIR = ROOT / "themes"
 DEFAULT_MAX_MB = 22.0
 HDR_TRANSFERS = {"arib-std-b67", "smpte2084"}
 
+I18N = {
+    "zh-CN": {
+        "label": "简体中文",
+        "portfolio": "作品集",
+        "qr_center": "二维码中心",
+        "qr_sub": "高清二维码，可直接放入简历与答辩 PPT",
+        "home_qr": "作品集首页",
+        "all_projects": "全部项目",
+        "back_home": "返回首页",
+        "overview": "项目简介",
+        "play_label": "播放演示视频",
+        "fallback_prefix": "当前浏览器无法内嵌播放，",
+        "fallback_link": "点此直接打开视频",
+        "download_qr": "下载二维码",
+        "copy_link": "复制链接",
+        "copied": "已复制 ✓",
+    },
+    "zh-TW": {
+        "label": "繁體中文",
+        "portfolio": "作品集",
+        "qr_center": "二維碼中心",
+        "qr_sub": "高解析度二維碼，可直接放入履歷與簡報 PPT",
+        "home_qr": "作品集首頁",
+        "all_projects": "全部專案",
+        "back_home": "返回首頁",
+        "overview": "專案簡介",
+        "play_label": "播放示範影片",
+        "fallback_prefix": "目前瀏覽器無法內嵌播放，",
+        "fallback_link": "點此直接開啟影片",
+        "download_qr": "下載二維碼",
+        "copy_link": "複製連結",
+        "copied": "已複製 ✓",
+    },
+    "en": {
+        "label": "English",
+        "portfolio": "Portfolio",
+        "qr_center": "QR Center",
+        "qr_sub": "High-res QR codes ready for resumes and slide decks",
+        "home_qr": "Portfolio Home",
+        "all_projects": "All Projects",
+        "back_home": "Back Home",
+        "overview": "Overview",
+        "play_label": "Play demo video",
+        "fallback_prefix": "Inline playback unavailable. ",
+        "fallback_link": "Open video directly",
+        "download_qr": "Download QR",
+        "copy_link": "Copy Link",
+        "copied": "Copied ✓",
+    },
+    "ja": {
+        "label": "日本語",
+        "portfolio": "ポートフォリオ",
+        "qr_center": "QRセンター",
+        "qr_sub": "履歴書やスライドにすぐ使える高解像度QRコード",
+        "home_qr": "ホーム",
+        "all_projects": "すべて",
+        "back_home": "ホームへ",
+        "overview": "概要",
+        "play_label": "デモ動画を再生",
+        "fallback_prefix": "埋め込み再生に対応していません。",
+        "fallback_link": "動画を直接開く",
+        "download_qr": "QRを保存",
+        "copy_link": "リンクをコピー",
+        "copied": "コピー済み ✓",
+    },
+    "ko": {
+        "label": "한국어",
+        "portfolio": "포트폴리오",
+        "qr_center": "QR 센터",
+        "qr_sub": "이력서와 발표 자료에 바로 넣을 수 있는 고해상도 QR 코드",
+        "home_qr": "홈",
+        "all_projects": "전체 프로젝트",
+        "back_home": "홈으로",
+        "overview": "프로젝트 소개",
+        "play_label": "데모 영상 재생",
+        "fallback_prefix": "브라우저에서 바로 재생할 수 없습니다. ",
+        "fallback_link": "영상 직접 열기",
+        "download_qr": "QR 저장",
+        "copy_link": "링크 복사",
+        "copied": "복사됨 ✓",
+    },
+    "es": {
+        "label": "Español",
+        "portfolio": "Portafolio",
+        "qr_center": "Centro QR",
+        "qr_sub": "Códigos QR en alta resolución listos para tu CV y presentaciones",
+        "home_qr": "Inicio",
+        "all_projects": "Proyectos",
+        "back_home": "Volver",
+        "overview": "Resumen",
+        "play_label": "Reproducir video demo",
+        "fallback_prefix": "Reproducción integrada no disponible. ",
+        "fallback_link": "Abrir video directamente",
+        "download_qr": "Descargar QR",
+        "copy_link": "Copiar enlace",
+        "copied": "Copiado ✓",
+    },
+    "fr": {
+        "label": "Français",
+        "portfolio": "Portfolio",
+        "qr_center": "Centre QR",
+        "qr_sub": "Codes QR haute résolution prêts pour votre CV et vos slides",
+        "home_qr": "Accueil",
+        "all_projects": "Projets",
+        "back_home": "Retour",
+        "overview": "Présentation",
+        "play_label": "Lire la vidéo démo",
+        "fallback_prefix": "Lecture intégrée indisponible. ",
+        "fallback_link": "Ouvrir la vidéo",
+        "download_qr": "Télécharger QR",
+        "copy_link": "Copier le lien",
+        "copied": "Copié ✓",
+    },
+    "de": {
+        "label": "Deutsch",
+        "portfolio": "Portfolio",
+        "qr_center": "QR-Zentrum",
+        "qr_sub": "Hochauflösende QR-Codes für Lebenslauf und Präsentationen",
+        "home_qr": "Startseite",
+        "all_projects": "Projekte",
+        "back_home": "Zurück",
+        "overview": "Überblick",
+        "play_label": "Demovideo abspielen",
+        "fallback_prefix": "Direktwiedergabe nicht möglich. ",
+        "fallback_link": "Video direkt öffnen",
+        "download_qr": "QR laden",
+        "copy_link": "Link kopieren",
+        "copied": "Kopiert ✓",
+    },
+}
+
+LANG_ALIASES = {
+    "zh": "zh-CN",
+    "zh-cn": "zh-CN",
+    "zh-sg": "zh-CN",
+    "zh-hans": "zh-CN",
+    "zh-tw": "zh-TW",
+    "zh-hk": "zh-TW",
+    "zh-mo": "zh-TW",
+    "zh-hant": "zh-TW",
+    "en": "en",
+    "en-us": "en",
+    "en-gb": "en",
+    "ja": "ja",
+    "ja-jp": "ja",
+    "jp": "ja",
+    "ko": "ko",
+    "ko-kr": "ko",
+    "kr": "ko",
+    "es": "es",
+    "es-es": "es",
+    "es-mx": "es",
+    "fr": "fr",
+    "fr-fr": "fr",
+    "de": "de",
+    "de-de": "de",
+}
+
+
+def normalize_lang(code: str | None) -> str:
+    if code is None:
+        return "zh-CN"
+    if not isinstance(code, str) or not code.strip():
+        raise ValueError(f"Invalid language code: {code!r} (supported: {', '.join(I18N)})")
+    key = code.strip().lower().replace("_", "-")
+    if key in LANG_ALIASES:
+        return LANG_ALIASES[key]
+    for supported in I18N:
+        if supported.lower() == key:
+            return supported
+    raise ValueError(f"Unsupported language {code!r}. Supported: {', '.join(I18N)}")
+
+
+def normalize_i18n_map(raw: object, label: str) -> dict[str, dict]:
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError(f"{label} must be a JSON object mapping language codes to objects")
+    out: dict[str, dict] = {}
+    for k, v in raw.items():
+        if not isinstance(v, dict):
+            raise ValueError(f"{label}[{k!r}] must be a JSON object")
+        out[normalize_lang(k)] = v
+    return out
+
+
+def safe_json_for_script(obj: object) -> str:
+    return (
+        json.dumps(obj, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
+def build_lang_select(default_lang: str) -> str:
+    opts = "".join(
+        f'<option value="{esc(code)}"{" selected" if code == default_lang else ""}>{esc(meta["label"])}</option>'
+        for code, meta in I18N.items()
+    )
+    return f'<select class="lang-select" aria-label="Language">{opts}</select>'
+
+
+def build_i18n_script(
+    default_lang: str,
+    content_i18n: dict[str, dict[str, str]],
+    title_i18n: dict[str, str],
+) -> str:
+    payload = safe_json_for_script({
+        "defaultLang": default_lang,
+        "ui": I18N,
+        "aliases": LANG_ALIASES,
+        "content": content_i18n,
+        "titles": title_i18n,
+    })
+    return f"""
+<script>
+(function () {{
+  var DATA = {payload};
+  var STORAGE_KEY = 'qr_portfolio_lang';
+  var normalize = function (raw) {{
+    if (!raw) return null;
+    var k = String(raw).trim().toLowerCase().replace(/_/g, '-');
+    if (DATA.aliases[k]) return DATA.aliases[k];
+    var keys = Object.keys(DATA.ui);
+    for (var i = 0; i < keys.length; i++) {{
+      if (keys[i].toLowerCase() === k) return keys[i];
+    }}
+    return null;
+  }};
+  var setMultiline = function (el, text) {{
+    while (el.firstChild) el.removeChild(el.firstChild);
+    var lines = String(text).split(/\\r?\\n/);
+    lines.forEach(function (line, idx) {{
+      if (idx > 0) el.appendChild(document.createElement('br'));
+      el.appendChild(document.createTextNode(line));
+    }});
+  }};
+  var defaults = {{}};
+  document.querySelectorAll('[data-content-key]').forEach(function (el) {{
+    var k = el.getAttribute('data-content-key');
+    defaults[k] = el.hasAttribute('data-multiline')
+      ? Array.prototype.map.call(el.childNodes, function (n) {{
+          return n.nodeName === 'BR' ? '\\n' : n.textContent;
+        }}).join('')
+      : el.textContent;
+  }});
+  var apply = function (lang) {{
+    var code = normalize(lang) || DATA.defaultLang;
+    var dict = DATA.ui[code] || DATA.ui[DATA.defaultLang];
+    var cMap = DATA.content[code] || {{}};
+    document.documentElement.lang = code;
+    window.__QR_I18N_COPIED__ = dict.copied;
+    if (DATA.titles && DATA.titles[code]) {{
+      document.title = DATA.titles[code];
+    }}
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {{
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    }});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {{
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    }});
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {{
+      btn.setAttribute('data-label', dict.copy_link);
+      if (!btn.dataset.isCopied) btn.textContent = dict.copy_link;
+    }});
+    document.querySelectorAll('[data-content-key]').forEach(function (el) {{
+      var k = el.getAttribute('data-content-key');
+      var val = Object.prototype.hasOwnProperty.call(cMap, k) ? cMap[k] : defaults[k];
+      if (val === undefined) return;
+      if (el.hasAttribute('data-multiline')) setMultiline(el, val);
+      else el.textContent = val;
+    }});
+    document.querySelectorAll('.lang-select').forEach(function (sel) {{
+      if (sel.value !== code) sel.value = code;
+    }});
+  }};
+  var queryLang = null;
+  try {{
+    var params = new URLSearchParams(window.location.search);
+    queryLang = normalize(params.get('lang'));
+  }} catch (e) {{}}
+  var savedLang = null;
+  try {{
+    savedLang = normalize(window.localStorage.getItem(STORAGE_KEY));
+  }} catch (e) {{}}
+  var initial = queryLang || savedLang || normalize(document.documentElement.lang) || DATA.defaultLang;
+  apply(initial);
+  document.querySelectorAll('.lang-select').forEach(function (sel) {{
+    sel.addEventListener('change', function () {{
+      var next = normalize(sel.value) || DATA.defaultLang;
+      try {{ window.localStorage.setItem(STORAGE_KEY, next); }} catch (e) {{}}
+      apply(next);
+    }});
+  }});
+}})();
+</script>
+"""
+
 
 def ensure_ffmpeg() -> None:
     missing = [tool for tool in ("ffmpeg", "ffprobe") if shutil.which(tool) is None]
@@ -331,12 +632,14 @@ COPY_SCRIPT = """
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy') || '';
-      var orig = btn.getAttribute('data-label') || btn.textContent;
-      btn.setAttribute('data-label', orig);
       var done = function () {
-        btn.textContent = '已复制 ✓';
+        btn.dataset.isCopied = '1';
+        btn.textContent = window.__QR_I18N_COPIED__ || '已复制 ✓';
         clearTimeout(btn._copyTimer);
-        btn._copyTimer = setTimeout(function () { btn.textContent = orig; }, 1500);
+        btn._copyTimer = setTimeout(function () {
+          delete btn.dataset.isCopied;
+          btn.textContent = btn.getAttribute('data-label') || btn.textContent;
+        }, 1500);
       };
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
@@ -366,11 +669,12 @@ def page_shell(
     description: str = "",
     og_image: str = "",
     extra_script: str = "",
+    lang: str = "zh-CN",
 ) -> str:
     meta_desc = f'<meta name="description" content="{esc(description)}">\n<meta property="og:description" content="{esc(description)}">' if description else ""
     meta_img = f'<meta property="og:image" content="{esc(og_image)}">' if og_image else ""
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{esc(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -494,6 +798,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build mobile/WeChat-ready portfolio site & QR codes")
     parser.add_argument("--config", default="projects.json", help="Path to projects.json config file")
     parser.add_argument("--theme", help="Theme name from themes/ or path to a custom .css file")
+    parser.add_argument("--lang", help=f"Default UI language ({', '.join(I18N)})")
     parser.add_argument("--base-url", help="Override owner.base_url (e.g. https://user.github.io)")
     parser.add_argument("--out", default="site", help="Output directory (default: site)")
     parser.add_argument("--max-mb", type=float, default=DEFAULT_MAX_MB, help="Target max video size in MB (default: 22)")
@@ -542,6 +847,9 @@ def main() -> None:
         raise ValueError("Config 'projects' must be a non-empty list")
 
     cfg_dir = cfg_path.parent
+    default_lang = normalize_lang(args.lang if args.lang is not None else cfg.get("lang"))
+    t = I18N[default_lang]
+    owner_i18n = normalize_i18n_map(owner.get("i18n"), "owner.i18n")
     theme_name = args.theme or cfg.get("theme") or "liquid-glass"
     css = load_theme_css(theme_name)
 
@@ -571,6 +879,7 @@ def main() -> None:
         poster_time = proj.get("poster_time")
         if poster_time is not None and (isinstance(poster_time, bool) or not isinstance(poster_time, (int, float)) or poster_time < 0):
             raise ValueError(f"Project {slug!r} 'poster_time' must be a non-negative number (got {poster_time!r})")
+        proj_i18n = normalize_i18n_map(proj.get("i18n"), f"projects[{i}].i18n")
         active_slugs.add(slug)
 
         src_raw = proj.get("source_video")
@@ -590,49 +899,73 @@ def main() -> None:
                 poster_time=poster_time,
                 force=args.force_transcode,
             )
-        built_projects.append({**proj, "_video": video_meta})
+        built_projects.append({**proj, "_video": video_meta, "_i18n": proj_i18n})
 
     prune_stale_outputs(out_dir, active_slugs)
+    lang_select = build_lang_select(default_lang)
 
     # Home page
     cards_html = []
+    home_content_i18n: dict[str, dict[str, str]] = {}
+    for code, ov in owner_i18n.items():
+        slot = home_content_i18n.setdefault(code, {})
+        for field in ("title", "name", "subtitle"):
+            if isinstance(ov.get(field), str):
+                slot[f"owner.{field}"] = ov[field]
+
     for p in built_projects:
         slug = p["slug"]
         thumb = ""
         if p["_video"]:
             thumb = f'<div class="card-thumb-wrap"><img class="card-thumb" src="media/{esc(slug)}.jpg" alt="{esc(p["title"])}"></div>'
-        eyebrow = f'<p class="card-eyebrow">{esc_multiline(p["eyebrow"])}</p>' if p.get("eyebrow") else ""
+        eyebrow = f'<p class="card-eyebrow" data-content-key="card:{esc(slug)}:eyebrow" data-multiline>{esc_multiline(p["eyebrow"])}</p>' if p.get("eyebrow") else ""
         sub_text = p.get("subtitle") or p.get("summary", "")
         cards_html.append(f"""
 <a class="card glass" href="p/{esc(slug)}/">
   {thumb}
   <div class="card-body">
     {eyebrow}
-    <h2>{esc(p["title"])}</h2>
-    <p>{esc(sub_text)}</p>
+    <h2 data-content-key="card:{esc(slug)}:title">{esc(p["title"])}</h2>
+    <p data-content-key="card:{esc(slug)}:sub">{esc(sub_text)}</p>
   </div>
 </a>""")
+        for code, ov in p["_i18n"].items():
+            slot = home_content_i18n.setdefault(code, {})
+            if isinstance(ov.get("eyebrow"), str):
+                slot[f"card:{slug}:eyebrow"] = ov["eyebrow"]
+            if isinstance(ov.get("title"), str):
+                slot[f"card:{slug}:title"] = ov["title"]
+            if isinstance(ov.get("subtitle"), str):
+                slot[f"card:{slug}:sub"] = ov["subtitle"]
+            elif isinstance(ov.get("summary"), str):
+                slot[f"card:{slug}:sub"] = ov["summary"]
 
-    home_eyebrow = f'<p class="eyebrow">{esc_multiline(owner["title"])}</p>' if owner.get("title") else ""
-    home_sub = f'<p class="display-sub">{esc(owner["subtitle"])}</p>' if owner.get("subtitle") else ""
+    home_titles = {
+        code: f'{(owner_i18n.get(code) or {}).get("name") or owner["name"]} · {meta["portfolio"]}'
+        for code, meta in I18N.items()
+    }
+    home_eyebrow = f'<p class="eyebrow" data-content-key="owner.title" data-multiline>{esc_multiline(owner["title"])}</p>' if owner.get("title") else ""
+    home_sub = f'<p class="display-sub" data-content-key="owner.subtitle">{esc(owner["subtitle"])}</p>' if owner.get("subtitle") else ""
     grid_cls = "grid is-single" if len(built_projects) == 1 else "grid"
     home_body = f"""
 <header class="hero-head">
   {home_eyebrow}
-  <h1 class="display-title">{esc(owner["name"])}</h1>
+  <h1 class="display-title" data-content-key="owner.name">{esc(owner["name"])}</h1>
   {home_sub}
 </header>
 <section class="{grid_cls}">{"".join(cards_html)}</section>
-<footer class="foot"><a href="qr/">二维码中心</a></footer>
+<footer class="foot"><a href="qr/" data-i18n="qr_center">{esc(t["qr_center"])}</a><span class="foot-sep" aria-hidden="true">·</span>{lang_select}</footer>
 """
     first_poster = f"{base_url}/media/{built_projects[0]['slug']}.jpg" if built_projects and built_projects[0]["_video"] else ""
     (out_dir / "index.html").write_text(
         page_shell(
-            f'{owner["name"]} · 作品集',
+            home_titles[default_lang],
             css,
             home_body,
             description=owner.get("subtitle") or owner.get("title", ""),
             og_image=first_poster,
+            extra_script=build_i18n_script(default_lang, home_content_i18n, home_titles),
+            lang=default_lang,
         ),
         encoding="utf-8",
     )
@@ -646,14 +979,15 @@ def main() -> None:
         nav_html = ""
         if len(built_projects) > 1:
             nxt = built_projects[(idx + 1) % len(built_projects)]
+            nxt_title = esc(nxt["title"])
             nav_html = f"""
 <nav class="nav">
-  <a class="pill" href="../../">← 全部项目</a>
-  <a class="pill" href="../{esc(nxt["slug"])}/">{esc(nxt["title"])} →</a>
+  <a class="pill" href="../../">← <span data-i18n="all_projects">{esc(t["all_projects"])}</span></a>
+  <a class="pill" href="../{esc(nxt["slug"])}/"><span data-content-key="next:title">{nxt_title}</span> →</a>
 </nav>"""
 
-        eyebrow = f'<p class="eyebrow">{esc_multiline(p["eyebrow"])}</p>' if p.get("eyebrow") else ""
-        subtitle = f'<p class="display-sub">{esc(p["subtitle"])}</p>' if p.get("subtitle") else ""
+        eyebrow = f'<p class="eyebrow" data-content-key="eyebrow" data-multiline>{esc_multiline(p["eyebrow"])}</p>' if p.get("eyebrow") else ""
+        subtitle = f'<p class="display-sub" data-content-key="subtitle">{esc(p["subtitle"])}</p>' if p.get("subtitle") else ""
 
         video_block = ""
         if p["_video"]:
@@ -664,13 +998,13 @@ def main() -> None:
     <video id="demo-video" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" poster="../../media/{esc(slug)}.jpg">
       <source src="../../media/{esc(slug)}.mp4" type="video/mp4">
     </video>
-    <button id="glass-play" class="glass-play" type="button" aria-label="播放演示视频">
+    <button id="glass-play" class="glass-play" type="button" aria-label="{esc(t["play_label"])}" data-i18n-aria="play_label">
       <span class="glass-play-btn">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
       </span>
     </button>
   </div>
-  <p id="video-fallback" class="video-fallback" hidden>当前浏览器无法内嵌播放，<a href="../../media/{esc(slug)}.mp4">点此直接打开视频</a></p>
+  <p id="video-fallback" class="video-fallback" hidden><span data-i18n="fallback_prefix">{esc(t["fallback_prefix"])}</span><a href="../../media/{esc(slug)}.mp4" data-i18n="fallback_link">{esc(t["fallback_link"])}</a></p>
 </section>"""
 
         metrics_block = ""
@@ -678,8 +1012,8 @@ def main() -> None:
         if metrics:
             cols = max(1, min(4, len(metrics)))
             tiles = "".join(
-                f'<div class="metric glass"><div class="metric-val">{esc(m.get("value", ""))}</div><div class="metric-lbl">{esc(m.get("label", ""))}</div></div>'
-                for m in metrics
+                f'<div class="metric glass"><div class="metric-val" data-content-key="metric:{mi}:value">{esc(m.get("value", ""))}</div><div class="metric-lbl" data-content-key="metric:{mi}:label">{esc(m.get("label", ""))}</div></div>'
+                for mi, m in enumerate(metrics)
             )
             metrics_block = f'<section class="metrics" style="--cols: {cols};">{tiles}</section>'
 
@@ -687,43 +1021,72 @@ def main() -> None:
         if p.get("summary"):
             summary_block = f"""
 <section class="intro-card glass">
-  <h2>项目简介</h2>
-  <p>{esc(p["summary"])}</p>
+  <h2 data-i18n="overview">{esc(t["overview"])}</h2>
+  <p data-content-key="summary">{esc(p["summary"])}</p>
 </section>"""
 
         footer_text = p.get("footer") or owner["name"]
-        page_title = f'{p["title"]} · {p.get("team") or owner["name"]}'
+        detail_content_i18n: dict[str, dict[str, str]] = {}
+        for code, ov in p["_i18n"].items():
+            slot = detail_content_i18n.setdefault(code, {})
+            for field in ("eyebrow", "title", "subtitle", "summary", "footer"):
+                if isinstance(ov.get(field), str):
+                    slot[field] = ov[field]
+            ov_metrics = ov.get("metrics")
+            if isinstance(ov_metrics, list):
+                for mi, m in enumerate(ov_metrics):
+                    if isinstance(m, dict):
+                        if isinstance(m.get("value"), str):
+                            slot[f"metric:{mi}:value"] = m["value"]
+                        if isinstance(m.get("label"), str):
+                            slot[f"metric:{mi}:label"] = m["label"]
+        if len(built_projects) > 1:
+            nxt = built_projects[(idx + 1) % len(built_projects)]
+            for code, ov in nxt["_i18n"].items():
+                if isinstance(ov.get("title"), str):
+                    detail_content_i18n.setdefault(code, {})["next:title"] = ov["title"]
+
+        detail_titles = {
+            code: f'{(p["_i18n"].get(code) or {}).get("title") or p["title"]} · {(p["_i18n"].get(code) or {}).get("team") or p.get("team") or (owner_i18n.get(code) or {}).get("name") or owner["name"]}'
+            for code in I18N
+        }
         og_img = f"{base_url}/media/{slug}.jpg" if p["_video"] else ""
         desc = p.get("subtitle") or p.get("summary", "")
         detail_body = f"""
 {nav_html}
 <header class="hero-head">
   {eyebrow}
-  <h1 class="display-title">{esc(p["title"])}</h1>
+  <h1 class="display-title" data-content-key="title">{esc(p["title"])}</h1>
   {subtitle}
 </header>
 {video_block}
 {metrics_block}
 {summary_block}
-<footer class="foot">{esc(footer_text)}</footer>
+<footer class="foot"><span data-content-key="footer">{esc(footer_text)}</span><span class="foot-sep" aria-hidden="true">·</span>{lang_select}</footer>
 """
+        scripts = (PLAY_SCRIPT if p["_video"] else "") + build_i18n_script(default_lang, detail_content_i18n, detail_titles)
         (p_dir / "index.html").write_text(
-            page_shell(page_title, css, detail_body, description=desc, og_image=og_img, extra_script=PLAY_SCRIPT if p["_video"] else ""),
+            page_shell(detail_titles[default_lang], css, detail_body, description=desc, og_image=og_img, extra_script=scripts, lang=default_lang),
             encoding="utf-8",
         )
 
     # QR center
     qr_cards = []
+    qr_content_i18n: dict[str, dict[str, str]] = {}
+    for code, ov in owner_i18n.items():
+        if isinstance(ov.get("name"), str):
+            qr_content_i18n.setdefault(code, {})["owner.name"] = ov["name"]
+
     home_url = f"{base_url}/"
     home_qr = make_qr(home_url, qr_dir, "home")
     qr_cards.append(f"""
 <div class="qr-card glass">
-  <h2>作品集首页</h2>
-  <img src="{esc(home_qr)}" alt="首页二维码">
+  <h2 data-i18n="home_qr">{esc(t["home_qr"])}</h2>
+  <img src="{esc(home_qr)}" alt="{esc(t["home_qr"])}">
   <div class="qr-url">{esc(home_url)}</div>
   <div class="qr-actions">
-    <a class="pill" href="{esc(home_qr)}" download="portfolio-home-qr{Path(home_qr).suffix}">下载二维码</a>
-    <button class="pill" type="button" data-copy="{esc(home_url)}">复制链接</button>
+    <a class="pill" href="{esc(home_qr)}" download="portfolio-home-qr{Path(home_qr).suffix}" data-i18n="download_qr">{esc(t["download_qr"])}</a>
+    <button class="pill" type="button" data-copy="{esc(home_url)}" data-label="{esc(t["copy_link"])}" data-i18n="copy_link">{esc(t["copy_link"])}</button>
   </div>
 </div>""")
 
@@ -733,31 +1096,45 @@ def main() -> None:
         qr_file = make_qr(url, qr_dir, slug)
         qr_cards.append(f"""
 <div class="qr-card glass">
-  <h2>{esc(p["title"])}</h2>
-  <img src="{esc(qr_file)}" alt="{esc(p["title"])} 二维码">
+  <h2 data-content-key="qr:{esc(slug)}:title">{esc(p["title"])}</h2>
+  <img src="{esc(qr_file)}" alt="{esc(p["title"])}">
   <div class="qr-url">{esc(url)}</div>
   <div class="qr-actions">
-    <a class="pill" href="{esc(qr_file)}" download="{esc(slug)}-qr{Path(qr_file).suffix}">下载二维码</a>
-    <button class="pill" type="button" data-copy="{esc(url)}">复制链接</button>
+    <a class="pill" href="{esc(qr_file)}" download="{esc(slug)}-qr{Path(qr_file).suffix}" data-i18n="download_qr">{esc(t["download_qr"])}</a>
+    <button class="pill" type="button" data-copy="{esc(url)}" data-label="{esc(t["copy_link"])}" data-i18n="copy_link">{esc(t["copy_link"])}</button>
   </div>
 </div>""")
+        for code, ov in p["_i18n"].items():
+            if isinstance(ov.get("title"), str):
+                qr_content_i18n.setdefault(code, {})[f"qr:{slug}:title"] = ov["title"]
 
+    qr_titles = {
+        code: f'{meta["qr_center"]} · {(owner_i18n.get(code) or {}).get("name") or owner["name"]}'
+        for code, meta in I18N.items()
+    }
     qr_body = f"""
 <nav class="nav">
-  <a class="pill" href="../">← 返回首页</a>
+  <a class="pill" href="../">← <span data-i18n="back_home">{esc(t["back_home"])}</span></a>
 </nav>
 <header class="hero-head">
-  <p class="eyebrow">{esc(owner["name"])}</p>
-  <h1 class="display-title">二维码中心</h1>
-  <p class="display-sub">高清二维码，可直接放入简历与答辩 PPT</p>
+  <p class="eyebrow" data-content-key="owner.name">{esc(owner["name"])}</p>
+  <h1 class="display-title" data-i18n="qr_center">{esc(t["qr_center"])}</h1>
+  <p class="display-sub" data-i18n="qr_sub">{esc(t["qr_sub"])}</p>
 </header>
 <section class="grid">{"".join(qr_cards)}</section>
+<footer class="foot">{lang_select}</footer>
 """
     (qr_dir / "index.html").write_text(
-        page_shell(f'二维码中心 · {owner["name"]}', css, qr_body, extra_script=COPY_SCRIPT),
+        page_shell(
+            qr_titles[default_lang],
+            css,
+            qr_body,
+            extra_script=build_i18n_script(default_lang, qr_content_i18n, qr_titles) + COPY_SCRIPT,
+            lang=default_lang,
+        ),
         encoding="utf-8",
     )
-    print(f"[done] Built {len(built_projects)} project(s) | theme={theme_name} | base_url={base_url} | out={out_dir}")
+    print(f"[done] Built {len(built_projects)} project(s) | theme={theme_name} | lang={default_lang} | base_url={base_url} | out={out_dir}")
 
     if args.serve is not None:
         serve_dir(out_dir, args.serve)

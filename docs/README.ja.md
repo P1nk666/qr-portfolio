@@ -1,0 +1,63 @@
+# qr-portfolio
+
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+**コンテストや制作物のデモ動画を、無料ですぐ再生できるスマホ1画面のショーケースと高解像度QRコードに変換します。**
+
+`MIT License` · `サーバー不要` · `完全無料` · `iOS / Android / WeChat対応` · `8言語切替` · `AI対応`
+
+> GitHub Pages / Cloudflare Pages 上で **完全無料** に公開できます。**単一ファイルの Python スクリプト**と AI 用手順書（[AGENTS.md](../AGENTS.md)）を同梱しているため、任意の AI エージェントに渡すだけで自動構築・公開まで完了します。
+
+---
+
+## クイックスタート
+
+### 方法1：AI エージェントに任せる（おすすめ）
+
+Claude Code / Cursor / Codex / Antigravity などに以下を送ってください：
+
+```text
+https://github.com/P1nk666/qr-portfolio の AGENTS.md を読み、
+私のデモ動画をスマホで即再生できる無料公開ページと高解像度QRコードにしてください。
+動画パス：<動画ファイルのパス>
+作品情報：<スライド/PDF、または作品名・大会名・4つの指標・短い概要>
+テーマ：内蔵4テーマを紹介して選択（またはカスタムCSS）
+デフォルト言語：ja（フッターの8言語切替を保持）
+無料の GitHub Pages（または Cloudflare Pages）へ公開し、HTTP 200 と Range 206 を確認後 QR PNG を渡してください。
+```
+
+### 方法2：手動3ステップ
+
+1. **依存関係のインストール**
+   - Ubuntu / Debian: `sudo apt install -y ffmpeg python3-qrcode python3-pil`
+   - macOS: `brew install ffmpeg && pip3 install -r requirements.txt`
+   - Windows: `winget install Gyan.FFmpeg` && `pip install -r requirements.txt`
+2. **設定とビルド**
+   ```bash
+   cp projects.example.json projects.json
+   python3 build.py --theme liquid-glass --lang ja --base-url https://<username>.github.io --serve 8090
+   ```
+3. **無料で公開**
+   - **GitHub Pages（推奨）**：`site/` の中身を公開リポジトリ `<username>.github.io` の `main` ブランチへプッシュ。
+   - **Cloudflare Pages**：`site/` フォルダをドラッグ＆ドロップ（無料枠 1ファイル25MB上限）。
+
+---
+
+## 内蔵4テーマ（参考用・自由に改変可能）
+
+| テーマ名 | 特徴 | 向いている用途 |
+| :--- | :--- | :--- |
+| `liquid-glass` | 半透明ガラス風（ライト/ダーク自動対応） | 汎用デフォルト / モダンな作品紹介 |
+| `obsidian-cinema` | ダークシネマ風（動画重視） | ロボット / ハードウェア / 映像デモ |
+| `academic-editorial` | 紙面風ミニマル（明朝体見出し） | 進学審査 / 研究発表 / 学術資料 |
+| `blueprint-tech` | 設計図グリッド風（等幅数値表示） | 機械 / 電子 / 組込み開発 |
+
+`--lang` でデフォルト言語（`zh-CN` / `zh-TW` / `en` / `ja` / `ko` / `es` / `fr` / `de`）を指定でき、フッターからいつでも切替可能です。`?lang=en` のような共有URLや、`projects.json` の `"i18n"` 翻訳フィールドにも対応しています。
+
+---
+
+このテンプレートが役に立ったら、よろしければ ⭐ Star を押していただけると嬉しいです！
+
+## License
+
+[MIT](../LICENSE)

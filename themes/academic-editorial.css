@@ -53,7 +53,7 @@ body {
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .pill:hover { border-color: var(--ink); transform: translateY(-1px); }
-.pill:focus-visible, .card:focus-visible, .glass-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pill:focus-visible, .card:focus-visible, .glass-play:focus-visible, .lang-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .hero-head {
   text-align: center;
@@ -141,5 +141,9 @@ body {
 .qr-url { font-size: 0.76rem; color: var(--ink-secondary); word-break: break-all; margin: 10px 0 14px; }
 .qr-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-.foot { margin-top: 14px; text-align: center; font-size: 0.74rem; color: var(--ink-tertiary); letter-spacing: 0.04em; }
+.foot { margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; text-align: center; font-size: 0.74rem; color: var(--ink-tertiary); letter-spacing: 0.04em; }
 .foot a { color: var(--ink-tertiary); text-decoration: none; }
+.foot a:hover { color: var(--accent); }
+.foot-sep { opacity: 0.45; }
+.lang-select { background: transparent; color: inherit; border: 1px solid var(--rule); border-radius: 4px; font: inherit; font-size: 0.94em; padding: 2px 7px; cursor: pointer; }
+.lang-select option { color: #1f1d1a; background: #ffffff; }
