@@ -16,12 +16,22 @@ import subprocess
 import sys
 from pathlib import Path
 
-import qrcode
-
 ROOT = Path(__file__).resolve().parent
 THEMES_DIR = ROOT / "themes"
 DEFAULT_MAX_MB = 22.0
 HDR_TRANSFERS = {"arib-std-b67", "smpte2084"}
+
+
+def ensure_ffmpeg() -> None:
+    missing = [tool for tool in ("ffmpeg", "ffprobe") if shutil.which(tool) is None]
+    if missing:
+        joined = ", ".join(missing)
+        raise RuntimeError(
+            f"Missing required tool(s): {joined}. Install via:\n"
+            "  Ubuntu/Debian: sudo apt install -y ffmpeg\n"
+            "  macOS:         brew install ffmpeg\n"
+            "  Windows:       winget install Gyan.FFmpeg"
+        )
 
 
 def list_themes() -> list[str]:
@@ -33,10 +43,10 @@ def list_themes() -> list[str]:
 def load_theme_css(theme: str) -> str:
     candidate = Path(theme)
     if candidate.suffix == ".css" and candidate.is_file():
-        return candidate.read_text(encoding="utf-8")
+        return candidate.read_text(encoding="utf-8-sig")
     builtin = THEMES_DIR / f"{theme}.css"
     if builtin.is_file():
-        return builtin.read_text(encoding="utf-8")
+        return builtin.read_text(encoding="utf-8-sig")
     available = ", ".join(list_themes())
     raise FileNotFoundError(f"Theme {theme!r} not found. Built-in themes: {available} (or pass a .css file path).")
 
@@ -54,21 +64,27 @@ def ffmpeg_has_filter(name: str) -> bool:
 
 
 def probe_video(video_path: Path) -> dict:
+    ensure_ffmpeg()
     if not video_path.exists():
         raise FileNotFoundError(f"Source video not found: {video_path}")
+    if not video_path.is_file():
+        raise ValueError(f"Source video path is not a file: {video_path}")
     if video_path.stat().st_size == 0:
         raise ValueError(f"Source video is empty (0 bytes): {video_path}")
 
     cmd = [
         "ffprobe", "-v", "error",
-        "-show_entries", "format=duration:stream=codec_type,width,height,color_transfer",
+        "-show_entries", "format=duration:stream=codec_type,width,height,color_transfer:stream_disposition=attached_pic",
         "-of", "json",
         str(video_path),
     ]
     raw = subprocess.check_output(cmd, text=True, encoding="utf-8", errors="replace")
     data = json.loads(raw)
     streams = data.get("streams") or []
-    vstreams = [s for s in streams if s.get("codec_type") == "video"]
+    vstreams = [
+        s for s in streams
+        if s.get("codec_type") == "video" and (s.get("disposition") or {}).get("attached_pic") != 1
+    ]
     if not vstreams:
         raise ValueError(f"No video stream found in: {video_path}")
 
@@ -97,6 +113,7 @@ def transcode_video(
     poster_time: float | None = None,
     force: bool = False,
 ) -> dict:
+    ensure_ffmpeg()
     info = probe_video(src)
     duration = info["duration"]
     has_audio = info["has_audio"]
@@ -105,8 +122,8 @@ def transcode_video(
     need_mp4 = force or (not dst_mp4.exists()) or (src.stat().st_mtime > dst_mp4.stat().st_mtime)
     if need_mp4:
         max_total_kbps = int((max_mb * 8192) / max(duration, 1.0))
-        audio_kbps = 128 if has_audio else 0
-        video_kbps = max(350, min(3500, max_total_kbps - audio_kbps))
+        audio_kbps = (96 if max_total_kbps < 800 else 128) if has_audio else 0
+        video_kbps = max(250, min(3500, max_total_kbps - audio_kbps))
 
         # Fit inside 1280x1280 bounding box preserving aspect ratio; always force even dimensions for yuv420p.
         vf_parts = [
@@ -130,13 +147,15 @@ def transcode_video(
             f"[transcode] {src.name} ({duration:.1f}s, audio={'yes' if has_audio else 'no'}) "
             f"-> {dst_mp4.name} @ {video_kbps}k video + {audio_kbps}k audio"
         )
+        tmp_mp4 = dst_mp4.with_suffix(".tmp.mp4")
         cmd = [
             "ffmpeg", "-y", "-nostdin", "-i", str(src),
-            "-map", "0:v:0",
+            "-map", "0:V:0",
         ]
         if has_audio:
             cmd += ["-map", "0:a:0"]
         cmd += [
+            "-sn", "-dn",
             "-vf", ",".join(vf_parts),
             "-r", "30",
             "-c:v", "libx264", "-preset", "medium",
@@ -150,8 +169,13 @@ def transcode_video(
             cmd += ["-c:a", "aac", "-b:a", f"{audio_kbps}k", "-ac", "2", "-ar", "44100"]
         else:
             cmd += ["-an"]
-        cmd += ["-movflags", "+faststart", str(dst_mp4)]
-        subprocess.run(cmd, check=True)
+        cmd += ["-movflags", "+faststart", str(tmp_mp4)]
+        try:
+            subprocess.run(cmd, check=True)
+            tmp_mp4.replace(dst_mp4)
+        finally:
+            if tmp_mp4.exists():
+                tmp_mp4.unlink()
     else:
         print(f"[skip] {dst_mp4.name} is up to date")
 
@@ -159,26 +183,32 @@ def transcode_video(
     dst_jpg = dst_jpg_stem.with_suffix(".jpg")
     need_jpg = force or (not dst_jpg.exists()) or (dst_mp4.stat().st_mtime > dst_jpg.stat().st_mtime)
     if need_jpg:
-        if poster_time is not None:
-            ts = max(0.0, min(float(poster_time), max(0.0, out_info["duration"] - 0.1)))
-            cmd = [
-                "ffmpeg", "-y", "-nostdin", "-ss", f"{ts:.2f}", "-i", str(dst_mp4),
-                "-frames:v", "1", "-q:v", "3", str(dst_jpg),
-            ]
-        else:
-            # Skip fade-in black frames automatically using thumbnail filter; fall back to fixed timestamp.
-            cmd = [
-                "ffmpeg", "-y", "-nostdin", "-i", str(dst_mp4),
-                "-vf", "thumbnail=30", "-frames:v", "1", "-q:v", "3", str(dst_jpg),
-            ]
-        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        if res.returncode != 0 or not dst_jpg.exists() or dst_jpg.stat().st_size == 0:
-            ts = min(1.5, out_info["duration"] * 0.15)
-            fallback_cmd = [
-                "ffmpeg", "-y", "-nostdin", "-ss", f"{ts:.2f}", "-i", str(dst_mp4),
-                "-frames:v", "1", "-q:v", "3", str(dst_jpg),
-            ]
-            subprocess.run(fallback_cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        tmp_jpg = dst_jpg.with_suffix(".tmp.jpg")
+        try:
+            if poster_time is not None:
+                ts = max(0.0, min(float(poster_time), max(0.0, out_info["duration"] - 0.1)))
+                cmd = [
+                    "ffmpeg", "-y", "-nostdin", "-ss", f"{ts:.2f}", "-i", str(dst_mp4),
+                    "-frames:v", "1", "-q:v", "3", str(tmp_jpg),
+                ]
+            else:
+                # Skip fade-in black frames automatically using thumbnail filter; fall back to fixed timestamp.
+                cmd = [
+                    "ffmpeg", "-y", "-nostdin", "-i", str(dst_mp4),
+                    "-vf", "thumbnail=30", "-frames:v", "1", "-q:v", "3", str(tmp_jpg),
+                ]
+            res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if res.returncode != 0 or not tmp_jpg.exists() or tmp_jpg.stat().st_size == 0:
+                ts = min(1.5, out_info["duration"] * 0.15)
+                fallback_cmd = [
+                    "ffmpeg", "-y", "-nostdin", "-ss", f"{ts:.2f}", "-i", str(dst_mp4),
+                    "-frames:v", "1", "-q:v", "3", str(tmp_jpg),
+                ]
+                subprocess.run(fallback_cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            tmp_jpg.replace(dst_jpg)
+        finally:
+            if tmp_jpg.exists():
+                tmp_jpg.unlink()
         print(f"[poster] {dst_jpg.name}")
 
     size_mb = dst_mp4.stat().st_size / (1024 * 1024)
@@ -199,6 +229,14 @@ def transcode_video(
 
 def make_qr(url: str, qr_dir: Path, stem: str) -> str:
     """Create a high-res QR PNG (requires Pillow) or fall back to pure-Python SVG."""
+    try:
+        import qrcode
+    except ImportError as exc:
+        raise RuntimeError(
+            "Missing Python dependency 'qrcode'. Install via:\n"
+            "  pip install -r requirements.txt\n"
+            "  (or Ubuntu/Debian: sudo apt install -y python3-qrcode python3-pil)"
+        ) from exc
     qr = qrcode.QRCode(
         version=None,
         error_correction=qrcode.constants.ERROR_CORRECT_M,
@@ -232,7 +270,12 @@ def prune_stale_outputs(out_dir: Path, active_slugs: set[str]) -> None:
     media_dir = out_dir / "media"
     if media_dir.is_dir():
         for f in media_dir.iterdir():
-            if f.is_file() and f.suffix in {".mp4", ".jpg", ".jpeg", ".png"} and f.stem not in active_slugs:
+            if not f.is_file():
+                continue
+            if f.name.endswith((".tmp.mp4", ".tmp.jpg")):
+                f.unlink()
+                print(f"[prune] removed stale temp media: media/{f.name}")
+            elif f.suffix in {".mp4", ".jpg", ".jpeg", ".png"} and f.stem not in active_slugs:
                 f.unlink()
                 print(f"[prune] removed stale media: media/{f.name}")
 
@@ -251,6 +294,10 @@ PLAY_SCRIPT = """
   var overlay = document.getElementById('glass-play');
   var fallback = document.getElementById('video-fallback');
   if (!video || !overlay) return;
+  var showFallback = function () {
+    overlay.classList.add('is-hidden');
+    if (fallback) fallback.hidden = false;
+  };
   overlay.addEventListener('click', function () {
     overlay.classList.add('is-hidden');
     var p = video.play();
@@ -260,9 +307,44 @@ PLAY_SCRIPT = """
   });
   video.addEventListener('play', function () { overlay.classList.add('is-hidden'); });
   video.addEventListener('ended', function () { overlay.classList.remove('is-hidden'); });
-  video.addEventListener('error', function () {
-    overlay.classList.add('is-hidden');
-    if (fallback) fallback.hidden = false;
+  video.addEventListener('error', showFallback);
+  var src = video.querySelector('source');
+  if (src) src.addEventListener('error', showFallback);
+})();
+</script>
+"""
+
+COPY_SCRIPT = """
+<script>
+(function () {
+  var legacyCopy = function (text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  };
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') || '';
+      var orig = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', orig);
+      var done = function () {
+        btn.textContent = '已复制 ✓';
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () { btn.textContent = orig; }, 1500);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+      } else {
+        legacyCopy(text);
+        done();
+      }
+    });
   });
 })();
 </script>
@@ -317,22 +399,40 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     """Serve static files with HTTP 206 Byte-Range support for iOS/Safari/WeChat video seeking."""
 
     def send_head(self):
+        self._range_remaining = None
         path = self.translate_path(self.path)
-        if os.path.isdir(path):
-            return super().send_head()
-        if not os.path.isfile(path):
+        if os.path.isdir(path) or not os.path.isfile(path):
             return super().send_head()
 
         range_header = self.headers.get("Range")
         if not range_header or not range_header.startswith("bytes="):
             return super().send_head()
 
+        f = None
         try:
             file_size = os.path.getsize(path)
             range_spec = range_header.split("=", 1)[1].split(",", 1)[0].strip()
+            if "-" not in range_spec:
+                return super().send_head()
             start_s, end_s = range_spec.split("-", 1)
-            start = int(start_s) if start_s else 0
-            end = int(end_s) if end_s else file_size - 1
+            start_s, end_s = start_s.strip(), end_s.strip()
+            if not start_s and not end_s:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{file_size}")
+                self.end_headers()
+                return None
+            if not start_s:
+                suffix = int(end_s)
+                if suffix <= 0 or file_size == 0:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{file_size}")
+                    self.end_headers()
+                    return None
+                start = max(0, file_size - suffix)
+                end = file_size - 1
+            else:
+                start = int(start_s)
+                end = int(end_s) if end_s else file_size - 1
             if start >= file_size or start < 0 or end < start:
                 self.send_response(416)
                 self.send_header("Content-Range", f"bytes */{file_size}")
@@ -345,13 +445,15 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             ctype = mimetypes.guess_type(path)[0] or "application/octet-stream"
             self.send_response(206)
             self.send_header("Content-Type", ctype)
-            self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
             self.send_header("Content-Length", str(length))
             self.end_headers()
             self._range_remaining = length
             return f
         except Exception:
+            if f is not None:
+                f.close()
+            self._range_remaining = None
             return super().send_head()
 
     def end_headers(self):
@@ -385,6 +487,10 @@ def serve_dir(directory: Path, port: int) -> None:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description="Build mobile/WeChat-ready portfolio site & QR codes")
     parser.add_argument("--config", default="projects.json", help="Path to projects.json config file")
     parser.add_argument("--theme", help="Theme name from themes/ or path to a custom .css file")
@@ -402,7 +508,13 @@ def main() -> None:
             print(t)
         return
 
+    if args.max_mb <= 0:
+        raise ValueError(f"--max-mb must be greater than 0 (got {args.max_mb})")
+
     out_dir = Path(args.out).resolve()
+    if out_dir == ROOT:
+        raise ValueError(f"Refusing to write generated output into repository root: {out_dir} (use --out site or another subfolder)")
+
     if args.serve is not None and not Path(args.config).is_file() and (out_dir / "index.html").is_file():
         serve_dir(out_dir, args.serve)
         return
@@ -411,13 +523,27 @@ def main() -> None:
     if not cfg_path.is_file():
         raise FileNotFoundError(f"Config not found: {cfg_path} (copy projects.example.json to projects.json first)")
 
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(cfg, dict):
+        raise ValueError("Config root must be a JSON object")
+    owner = cfg.get("owner")
+    if not isinstance(owner, dict) or not isinstance(owner.get("name"), str) or not owner["name"].strip():
+        raise ValueError("Config 'owner' must be an object with a non-empty string 'name'")
+
+    raw_base_url = args.base_url if args.base_url is not None else owner.get("base_url")
+    if not isinstance(raw_base_url, str) or not raw_base_url.strip().startswith(("http://", "https://")):
+        raise ValueError(f"owner.base_url (or --base-url) must start with http:// or https:// (got {raw_base_url!r})")
+    base_url = raw_base_url.strip().rstrip("/")
+    if "<" in base_url or ">" in base_url:
+        print(f"[warn] base_url still contains placeholder characters: {base_url}", file=sys.stderr)
+
+    projects = cfg.get("projects")
+    if not isinstance(projects, list) or not projects:
+        raise ValueError("Config 'projects' must be a non-empty list")
+
     cfg_dir = cfg_path.parent
-    owner = cfg["owner"]
-    base_url = (args.base_url or owner["base_url"]).rstrip("/")
     theme_name = args.theme or cfg.get("theme") or "liquid-glass"
     css = load_theme_css(theme_name)
-    projects = cfg["projects"]
 
     media_dir = out_dir / "media"
     qr_dir = out_dir / "qr"
@@ -428,12 +554,23 @@ def main() -> None:
 
     active_slugs: set[str] = set()
     built_projects = []
-    for proj in projects:
-        slug = proj["slug"]
-        if not re.fullmatch(r"[a-z0-9-]+", slug):
-            raise ValueError(f"Invalid slug: {slug!r} (use lowercase letters, digits, hyphens)")
+    for i, proj in enumerate(projects):
+        if not isinstance(proj, dict):
+            raise ValueError(f"projects[{i}] must be a JSON object")
+        slug = proj.get("slug")
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9-]+", slug):
+            raise ValueError(f"Invalid slug at projects[{i}]: {slug!r} (use lowercase letters, digits, hyphens)")
         if slug in active_slugs:
             raise ValueError(f"Duplicate slug: {slug!r}")
+        title = proj.get("title")
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError(f"Project {slug!r} must have a non-empty string 'title'")
+        metrics = proj.get("metrics")
+        if metrics is not None and (not isinstance(metrics, list) or not all(isinstance(m, dict) for m in metrics)):
+            raise ValueError(f"Project {slug!r} 'metrics' must be a list of objects")
+        poster_time = proj.get("poster_time")
+        if poster_time is not None and (isinstance(poster_time, bool) or not isinstance(poster_time, (int, float)) or poster_time < 0):
+            raise ValueError(f"Project {slug!r} 'poster_time' must be a non-negative number (got {poster_time!r})")
         active_slugs.add(slug)
 
         src_raw = proj.get("source_video")
@@ -450,7 +587,7 @@ def main() -> None:
                 dst_jpg_stem,
                 max_mb=args.max_mb,
                 hdr_to_sdr=args.hdr_to_sdr,
-                poster_time=proj.get("poster_time"),
+                poster_time=poster_time,
                 force=args.force_transcode,
             )
         built_projects.append({**proj, "_video": video_meta})
@@ -476,13 +613,16 @@ def main() -> None:
   </div>
 </a>""")
 
+    home_eyebrow = f'<p class="eyebrow">{esc_multiline(owner["title"])}</p>' if owner.get("title") else ""
+    home_sub = f'<p class="display-sub">{esc(owner["subtitle"])}</p>' if owner.get("subtitle") else ""
+    grid_cls = "grid is-single" if len(built_projects) == 1 else "grid"
     home_body = f"""
 <header class="hero-head">
-  <p class="eyebrow">{esc_multiline(owner.get("title", ""))}</p>
+  {home_eyebrow}
   <h1 class="display-title">{esc(owner["name"])}</h1>
-  <p class="display-sub">{esc(owner.get("subtitle", ""))}</p>
+  {home_sub}
 </header>
-<section class="grid">{"".join(cards_html)}</section>
+<section class="{grid_cls}">{"".join(cards_html)}</section>
 <footer class="foot"><a href="qr/">二维码中心</a></footer>
 """
     first_poster = f"{base_url}/media/{built_projects[0]['slug']}.jpg" if built_projects and built_projects[0]["_video"] else ""
@@ -581,7 +721,10 @@ def main() -> None:
   <h2>作品集首页</h2>
   <img src="{esc(home_qr)}" alt="首页二维码">
   <div class="qr-url">{esc(home_url)}</div>
-  <a class="pill" href="{esc(home_qr)}" download="portfolio-home-qr{Path(home_qr).suffix}">下载二维码</a>
+  <div class="qr-actions">
+    <a class="pill" href="{esc(home_qr)}" download="portfolio-home-qr{Path(home_qr).suffix}">下载二维码</a>
+    <button class="pill" type="button" data-copy="{esc(home_url)}">复制链接</button>
+  </div>
 </div>""")
 
     for p in built_projects:
@@ -593,7 +736,10 @@ def main() -> None:
   <h2>{esc(p["title"])}</h2>
   <img src="{esc(qr_file)}" alt="{esc(p["title"])} 二维码">
   <div class="qr-url">{esc(url)}</div>
-  <a class="pill" href="{esc(qr_file)}" download="{esc(slug)}-qr{Path(qr_file).suffix}">下载二维码</a>
+  <div class="qr-actions">
+    <a class="pill" href="{esc(qr_file)}" download="{esc(slug)}-qr{Path(qr_file).suffix}">下载二维码</a>
+    <button class="pill" type="button" data-copy="{esc(url)}">复制链接</button>
+  </div>
 </div>""")
 
     qr_body = f"""
@@ -607,7 +753,10 @@ def main() -> None:
 </header>
 <section class="grid">{"".join(qr_cards)}</section>
 """
-    (qr_dir / "index.html").write_text(page_shell(f'二维码中心 · {owner["name"]}', css, qr_body), encoding="utf-8")
+    (qr_dir / "index.html").write_text(
+        page_shell(f'二维码中心 · {owner["name"]}', css, qr_body, extra_script=COPY_SCRIPT),
+        encoding="utf-8",
+    )
     print(f"[done] Built {len(built_projects)} project(s) | theme={theme_name} | base_url={base_url} | out={out_dir}")
 
     if args.serve is not None:
@@ -615,4 +764,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (FileNotFoundError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+        print(f"[error] {exc}", file=sys.stderr)
+        sys.exit(1)

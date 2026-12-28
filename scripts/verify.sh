@@ -77,9 +77,13 @@ for theme in $THEMES; do
   grep -q 'Demo Team · Demo University' "$OUT/p/demo-bot/index.html"
   grep -q "Reference Theme: $theme" "$OUT/p/demo-bot/index.html"
   grep -q 'x5-playsinline' "$OUT/p/demo-bot/index.html"
+  grep -q "querySelector('source')" "$OUT/p/demo-bot/index.html"
   grep -q 'og:image' "$OUT/p/demo-bot/index.html"
   grep -q 'object-fit: contain' "$OUT/p/demo-bot/index.html"
   grep -q -- '--cols: 4;' "$OUT/p/demo-bot/index.html"
+  grep -q 'grid is-single' "$OUT/index.html"
+  grep -q 'data-copy=' "$OUT/qr/index.html"
+  grep -q '已复制' "$OUT/qr/index.html"
 
   CODEC="$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$OUT/media/demo-bot.mp4")"
   PIXFMT="$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of csv=p=0 "$OUT/media/demo-bot.mp4")"
@@ -171,15 +175,48 @@ test ! -d "$EDGE_OUT/p/no-metrics"
 test ! -f "$EDGE_OUT/qr/no-metrics.png"
 echo "OK: stale slug pruned"
 
-echo "=== 5. Test built-in --serve HTTP 200 & Range 206 ==="
+echo "=== 5. Test UTF-8 BOM config & friendly validation errors ==="
+python3 -c '
+from pathlib import Path
+src = Path("'"$TMP"'/edge-pruned.json").read_text(encoding="utf-8")
+Path("'"$TMP"'/bom.json").write_bytes(b"\xef\xbb\xbf" + src.encode("utf-8"))
+'
+python3 "$ROOT/build.py" --config "$TMP/bom.json" --theme liquid-glass --out "$EDGE_OUT" >/dev/null
+echo "OK: UTF-8 BOM config supported"
+
+cat > "$TMP/bad-url.json" <<'EOF'
+{
+  "owner": { "name": "Bad URL", "base_url": "example.github.io" },
+  "projects": [{ "slug": "demo", "title": "Demo" }]
+}
+EOF
+BAD_OUT="$(python3 "$ROOT/build.py" --config "$TMP/bad-url.json" --out "$TMP/bad-site" 2>&1 || true)"
+echo "$BAD_OUT" | grep -q '^\[error\]'
+ROOT_OUT="$(python3 "$ROOT/build.py" --config "$TMP/edge-pruned.json" --out "$ROOT" 2>&1 || true)"
+echo "$ROOT_OUT" | grep -q '^\[error\]'
+echo "OK: invalid base_url and --out ROOT rejected cleanly"
+
+echo "=== 6. Test built-in --serve HTTP 200, HEAD, Range 206 & suffix Range ==="
 PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
 python3 "$ROOT/build.py" --config "$TMP/edge-pruned.json" --out "$EDGE_OUT" --serve "$PORT" >/dev/null 2>&1 &
 SERVER_PID=$!
 sleep 1
 CODE_HTML="$(curl --noproxy '*' -sS -o /dev/null -w "%{http_code}" "http://127.0.0.1:${PORT}/p/vertical-silent/")"
-CODE_RANGE="$(curl --noproxy '*' -sS -r 0-511 -o /dev/null -w "%{http_code}" "http://127.0.0.1:${PORT}/media/vertical-silent.mp4")"
+CODE_HEAD="$(curl --noproxy '*' -sS -I -o /dev/null -w "%{http_code}" "http://127.0.0.1:${PORT}/media/vertical-silent.mp4")"
+RANGE_HDRS="$(curl --noproxy '*' -sS -r 0-511 -D - -o /dev/null "http://127.0.0.1:${PORT}/media/vertical-silent.mp4")"
+CODE_RANGE="$(echo "$RANGE_HDRS" | awk 'NR==1{print $2}')"
+AR_COUNT="$(echo "$RANGE_HDRS" | grep -ic '^Accept-Ranges:' || true)"
+SUFFIX_HDRS="$(curl --noproxy '*' -sS -r -256 -D - -o "$TMP/suffix.bin" "http://127.0.0.1:${PORT}/media/vertical-silent.mp4")"
+CODE_SUFFIX="$(echo "$SUFFIX_HDRS" | awk 'NR==1{print $2}')"
+SUFFIX_CL="$(echo "$SUFFIX_HDRS" | awk 'tolower($1)=="content-length:"{gsub("\r","",$2); print $2}')"
+SUFFIX_BYTES="$(wc -c < "$TMP/suffix.bin")"
 test "$CODE_HTML" = "200"
+test "$CODE_HEAD" = "200"
 test "$CODE_RANGE" = "206"
-echo "OK: --serve HTML=$CODE_HTML, Range=$CODE_RANGE"
+test "$AR_COUNT" -eq 1
+test "$CODE_SUFFIX" = "206"
+test "$SUFFIX_CL" = "256"
+test "$SUFFIX_BYTES" -eq 256
+echo "OK: --serve HTML=$CODE_HTML, HEAD=$CODE_HEAD, Range=$CODE_RANGE (Accept-Ranges x$AR_COUNT), Suffix=$CODE_SUFFIX (${SUFFIX_BYTES}B)"
 
 echo "ALL_CHECKS_PASSED"
