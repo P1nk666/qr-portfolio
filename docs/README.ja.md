@@ -1,10 +1,10 @@
 # qr-portfolio
 
-[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 **コンテストや制作物のデモ動画を、無料ですぐ再生できるスマホ1画面のショーケースと高解像度QRコードに変換します。**
 
-`MIT License` · `サーバー不要` · `完全無料` · `カメラ / ブラウザ / WeChat 等でスキャン再生対応` · `8言語切替` · `AI対応`
+`MIT License` · `サーバー不要` · `完全無料` · `カメラ / ブラウザ / WeChat 等でスキャン再生対応` · `11言語切替` · `AI対応`
 
 > GitHub Pages / Cloudflare Pages 上で **完全無料** に公開できます。**単一ファイルの Python スクリプト**と AI 用手順書（[AGENTS.md](../AGENTS.md)）を同梱しているため、任意の AI エージェントに渡すだけで自動構築・公開まで完了します。
 
@@ -22,7 +22,7 @@ https://github.com/P1nk666/qr-portfolio の AGENTS.md を読み、
 動画パス：<動画ファイルのパス>
 作品情報：<スライド/PDF、または作品名・大会名・4つの指標・短い概要>
 テーマ：内蔵4テーマを紹介して選択（またはカスタムCSS）
-デフォルト言語：ja（フッターの8言語切替を保持）
+デフォルト言語：ja（フッターの11言語切替を保持）
 無料の GitHub Pages（または Cloudflare Pages）へ公開し、HTTP 200 と Range 206 を確認後 QR PNG を渡してください。
 ```
 
@@ -52,7 +52,7 @@ https://github.com/P1nk666/qr-portfolio の AGENTS.md を読み、
 | `academic-editorial` | 紙面風ミニマル（明朝体見出し） | 進学審査 / 研究発表 / 学術資料 |
 | `blueprint-tech` | 設計図グリッド風（等幅数値表示） | 機械 / 電子 / 組込み開発 |
 
-`--lang` でデフォルト言語（`zh-CN` / `zh-TW` / `en` / `ja` / `ko` / `es` / `fr` / `de`）を指定でき、フッターからいつでも切替可能です。`?lang=en` のような共有URLや、`projects.json` の `"i18n"` 翻訳フィールドにも対応しています。
+`--lang` でデフォルト言語（`zh-CN` / `zh-TW` / `en` / `ja` / `ko` / `es` / `fr` / `de` / `pt` / `ru` / `ar`、RTL対応）または `auto`（ブラウザ言語自動判定）を指定でき、フッターからいつでも切替可能です。`?lang=en` のような共有URLや、`projects.json` の `"i18n"` 翻訳フィールドにも対応しています。
 
 ---
 

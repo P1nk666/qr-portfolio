@@ -19,7 +19,7 @@
 html, body { margin: 0; padding: 0; min-height: 100%; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   background: radial-gradient(90% 55% at 50% 0%, #111827 0%, var(--bg) 62%);
   color: var(--ink);
   line-height: 1.55;
@@ -97,12 +97,14 @@ body {
 .metrics { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
 @media (min-width: 640px) { .metrics { gap: 12px; margin-bottom: 16px; } }
 .metric { padding: 11px 4px; text-align: center; border-radius: 14px; }
-.metric-val { font-size: clamp(0.88rem, 3.6vw, 1.3rem); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.metric-lbl { margin-top: 3px; font-size: clamp(0.60rem, 2.3vw, 0.75rem); color: var(--ink-secondary); white-space: nowrap; }
+.metric-val { font-size: clamp(0.88rem, 3.6vw, 1.3rem); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.metric-lbl { margin-top: 3px; font-size: clamp(0.60rem, 2.3vw, 0.75rem); color: var(--ink-secondary); white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
 
 .intro-card { padding: 14px 16px; }
 .intro-card h2 { margin: 0 0 6px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.intro-card p { margin: 0; font-size: clamp(0.80rem, 3.0vw, 0.94rem); line-height: 1.65; color: #d0d5dd; text-align: justify; }
+.intro-card p { margin: 0; font-size: clamp(0.80rem, 3.0vw, 0.94rem); line-height: 1.65; color: #d0d5dd; text-align: start; hyphens: auto; overflow-wrap: break-word; }
+:lang(zh) .intro-card p, :lang(ja) .intro-card p { text-align: justify; text-justify: inter-ideograph; hyphens: none; }
+[dir="rtl"] .nav-arrow { display: inline-block; transform: scaleX(-1); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .grid.is-single { grid-template-columns: minmax(0, 520px); justify-content: center; }

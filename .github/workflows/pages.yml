@@ -1,4 +1,4 @@
-# Optional GitHub Actions template to publish `site/` automatically when you push source files.
+# Optional GitHub Actions template to publish `site/` automatically.
 # If you push the generated `site/` folder directly to `<username>.github.io` `main`, you do NOT need this file.
 name: Deploy static portfolio to Pages
 
@@ -22,7 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build site if not already generated
+        run: |
+          if [ -f site/index.html ]; then
+            echo "Using prebuilt site/ directory."
+          elif [ -f projects.json ]; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+            python3 -m pip install -r requirements.txt
+            python3 build.py --config projects.json --base-url "${{ steps.pages.outputs.base_url }}"
+          else
+            echo "::error::Neither site/index.html nor projects.json found. Run build.py locally or commit your projects.json (without secrets) before running this workflow."
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./site

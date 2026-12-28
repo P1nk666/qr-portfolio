@@ -1,10 +1,10 @@
 # qr-portfolio
 
-[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 **Verwandle jedes Demovideo in eine kostenlose, sofort abspielbare Mobile-Seite + hochauflösenden Lebenslauf-QR-Code.**
 
-`MIT License` · `Ohne Server` · `100 % Kostenlos` · `Kamera / Browser / WeChat` · `8 Sprachen` · `KI-freundlich`
+`MIT License` · `Ohne Server` · `100 % Kostenlos` · `Kamera / Browser / WeChat` · `11 Sprachen` · `KI-freundlich`
 
 > **Dauerhaft kostenlos** über GitHub Pages oder Cloudflare Pages – ganz ohne eigenen Server. Enthält ein **einzelnes Python-Skript ohne Frontend-Abhängigkeiten** und eine Anleitung für KI-Assistenten ([AGENTS.md](../AGENTS.md)).
 
@@ -22,7 +22,7 @@ und erstelle aus meinem Demovideo eine kostenlose mobile Showcase-Seite mit hoch
 Videopfad: <Pfad zur Videodatei>
 Projektdaten: <PPT/PDF oder Titel, Wettbewerb, 4 Kennzahlen und Kurzbeschreibung>
 Design: Zeige die 4 Referenz-Themes (oder erstelle ein eigenes CSS)
-Standardsprache: de (Sprachauswahl für 8 Sprachen im Footer beibehalten)
+Standardsprache: de (Sprachauswahl für 11 Sprachen im Footer beibehalten)
 Auf GitHub Pages (oder Cloudflare Pages) deployen, HTTP 200 & Range 206 prüfen und QR-PNG bereitstellen.
 ```
 
@@ -52,7 +52,7 @@ Auf GitHub Pages (oder Cloudflare Pages) deployen, HTTP 200 & Range 206 prüfen 
 | `academic-editorial` | Warmes Editorial-Design mit Serif-Schrift | Bewerbungen / Forschung / Gremien |
 | `blueprint-tech` | Technisches Raster mit Monospace-Werten | Maschinenbau / Elektronik / Embedded |
 
-Mit `--lang` legst du die Standardsprache fest (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`). Jede Seite enthält einen Sprachumschalter im Footer, unterstützt `?lang=en`-Links und optionale `"i18n"`-Felder in `projects.json`.
+Mit `--lang` legst du die Standardsprache fest (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` mit RTL) oder `auto` für automatische Browser-Erkennung. Jede Seite enthält einen Sprachumschalter im Footer, unterstützt `?lang=en`-Links und optionale `"i18n"`-Felder in `projects.json`.
 
 ---
 

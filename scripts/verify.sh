@@ -84,7 +84,11 @@ for theme in $THEMES; do
   grep -q 'grid is-single' "$OUT/index.html"
   grep -q 'data-copy=' "$OUT/qr/index.html"
   grep -q '已复制' "$OUT/qr/index.html"
-  for code in zh-CN zh-TW en ja ko es fr de; do
+  grep -q 'twitter:card' "$OUT/p/demo-bot/index.html"
+  grep -q 'og:url' "$OUT/p/demo-bot/index.html"
+  grep -q 'mobile-web-app-capable' "$OUT/p/demo-bot/index.html"
+  grep -q 'data:image/svg+xml' "$OUT/p/demo-bot/index.html"
+  for code in zh-CN zh-TW en ja ko es fr de pt ru ar; do
     grep -q "option value=\"$code\"" "$OUT/p/demo-bot/index.html"
   done
 
@@ -226,7 +230,7 @@ cat > "$TMP/i18n.json" <<'EOF'
 EOF
 I18N_OUT="$TMP/site-i18n"
 python3 "$ROOT/build.py" --config "$TMP/i18n.json" --lang en --theme liquid-glass --out "$I18N_OUT" >/dev/null
-grep -q '<html lang="en">' "$I18N_OUT/p/i18n-bot/index.html"
+grep -q '<html lang="en" dir="ltr">' "$I18N_OUT/p/i18n-bot/index.html"
 grep -q 'Overview' "$I18N_OUT/p/i18n-bot/index.html"
 grep -q 'Download QR' "$I18N_OUT/qr/index.html"
 grep -q 'Copy Link' "$I18N_OUT/qr/index.html"
@@ -237,12 +241,42 @@ grep -q '<\\/script>' "$I18N_OUT/p/i18n-bot/index.html"
 BAD_LANG_OUT="$(python3 "$ROOT/build.py" --config "$TMP/i18n.json" --lang xx --out "$TMP/bad-lang-site" 2>&1 || true)"
 echo "$BAD_LANG_OUT" | grep -q '^\[error\]'
 
-for doc in README.zh-TW.md README.en.md README.ja.md README.ko.md README.es.md README.fr.md README.de.md; do
+# Python 3.8+ annotations & .gitignore safety
+grep -q 'from __future__ import annotations' "$ROOT/build.py"
+grep -q '^projects\.json$' "$ROOT/.gitignore"
+
+# Arabic RTL & --lang auto browser detection
+AR_OUT="$TMP/site-ar"
+python3 "$ROOT/build.py" --config "$TMP/i18n.json" --lang ar --theme academic-editorial --out "$AR_OUT" >/dev/null
+grep -q '<html lang="ar" dir="rtl">' "$AR_OUT/p/i18n-bot/index.html"
+grep -q 'نبذة' "$AR_OUT/p/i18n-bot/index.html"
+
+AUTO_OUT="$TMP/site-auto"
+python3 "$ROOT/build.py" --config "$TMP/i18n.json" --lang auto --theme liquid-glass --out "$AUTO_OUT" >/dev/null
+grep -q '"autoDetect": true' "$AUTO_OUT/p/i18n-bot/index.html"
+grep -q 'navigator.languages' "$AUTO_OUT/p/i18n-bot/index.html"
+
+# White-backed SVG QR fallback check
+python3 -c '
+import sys, qrcode
+from pathlib import Path
+sys.path.insert(0, "'"$ROOT"'")
+import build
+qr = qrcode.QRCode(box_size=10, border=3)
+qr.add_data("https://example.com")
+qr.make(fit=True)
+out = Path("'"$TMP"'/test-qr.svg")
+build.save_qr_svg(qr, out)
+svg = out.read_text(encoding="utf-8")
+assert "<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>" in svg, "Missing white rect in SVG QR"
+'
+
+for doc in README.zh-TW.md README.en.md README.ja.md README.ko.md README.es.md README.fr.md README.de.md README.pt.md README.ru.md README.ar.md; do
   test -f "$ROOT/docs/$doc"
   grep -q '\.\./README\.md' "$ROOT/docs/$doc"
   grep -q '\.\./AGENTS\.md' "$ROOT/docs/$doc"
 done
-echo "OK: 8-language i18n, </script> escaping, invalid --lang rejection, and docs/README.*.md"
+echo "OK: 11-language i18n, RTL, auto-detect, SVG white-bg, </script> escaping, and all 10 docs/README.*.md"
 
 echo "=== 7. Test built-in --serve HTTP 200, HEAD, Range 206 & suffix Range ==="
 PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"

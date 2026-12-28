@@ -1,10 +1,10 @@
 # qr-portfolio
 
-[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 **Transformez n'importe quelle vidéo démo en une page mobile gratuite à lecture instantanée + QR code haute résolution pour votre CV.**
 
-`MIT License` · `Sans serveur` · `100 % Gratuit` · `Caméra / Navigateur / WeChat` · `8 langues` · `Pensé pour l'IA`
+`MIT License` · `Sans serveur` · `100 % Gratuit` · `Caméra / Navigateur / WeChat` · `11 langues` · `Pensé pour l'IA`
 
 > **Totalement gratuit** sur GitHub Pages ou Cloudflare Pages, sans serveur dédié. Fourni avec un **script Python unique sans dépendance frontend** et un guide IA complet ([AGENTS.md](../AGENTS.md)).
 
@@ -22,7 +22,7 @@ et transforme ma vidéo démo en page publique mobile gratuite avec un QR code h
 Chemin de la vidéo : <chemin du fichier>
 Infos du projet : <PPT/PDF ou titre, concours, 4 indicateurs clés et résumé court>
 Thème : Présente les 4 thèmes de référence (ou crée un CSS personnalisé)
-Langue par défaut : fr (conserve le sélecteur 8 langues en pied de page)
+Langue par défaut : fr (conserve le sélecteur 11 langues en pied de page)
 Déploie sur GitHub Pages (ou Cloudflare Pages), vérifie HTTP 200 et Range 206, puis envoie-moi le QR PNG.
 ```
 
@@ -52,7 +52,7 @@ Déploie sur GitHub Pages (ou Cloudflare Pages), vérifie HTTP 200 et Range 206,
 | `academic-editorial` | Éditorial papier chaud avec titres serif | Recherche / candidatures / jurys |
 | `blueprint-tech` | Plan d'ingénierie à grille monospace | Mécanique / électronique / embarqué |
 
-Utilisez `--lang` pour la langue par défaut (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`). Chaque page dispose d'un sélecteur en pied de page, prend en charge `?lang=en` et accepte des champs `"i18n"` optionnels dans `projects.json`.
+Utilisez `--lang` pour la langue par défaut (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` avec RTL) ou `auto` pour détecter la langue du navigateur. Chaque page dispose d'un sélecteur en pied de page, prend en charge `?lang=en` et accepte des champs `"i18n"` optionnels dans `projects.json`.
 
 ---
 

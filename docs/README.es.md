@@ -1,10 +1,10 @@
 # qr-portfolio
 
-[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 **Convierte cualquier video demo en una página móvil gratuita de reproducción instantánea + código QR en alta resolución para tu CV.**
 
-`MIT License` · `Sin servidor` · `100% Gratis` · `Cámara / Navegador / WeChat` · `8 idiomas` · `Amigable con IA`
+`MIT License` · `Sin servidor` · `100% Gratis` · `Cámara / Navegador / WeChat` · `11 idiomas` · `Amigable con IA`
 
 > **Totalmente gratis** en GitHub Pages o Cloudflare Pages, sin servidor propio. Incluye un **único script de Python sin dependencias frontend** y una guía para agentes de IA ([AGENTS.md](../AGENTS.md)).
 
@@ -22,7 +22,7 @@ y convierte mi video demo en una página pública gratuita optimizada para móvi
 Ruta del video: <ruta a tu video>
 Detalles del proyecto: <PPT/PDF o título, competencia, 4 métricas clave y resumen breve>
 Tema: Muéstrame los 4 temas de referencia (o crea un CSS personalizado)
-Idioma predeterminado: es (mantén el selector de 8 idiomas en el pie)
+Idioma predeterminado: es (mantén el selector de 11 idiomas en el pie)
 Publica en GitHub Pages (o Cloudflare Pages), verifica HTTP 200 y Range 206, y envíame el PNG del QR.
 ```
 
@@ -52,7 +52,7 @@ Publica en GitHub Pages (o Cloudflare Pages), verifica HTTP 200 y Range 206, y e
 | `academic-editorial` | Editorial cálido con tipografía serif | Admisiones / investigación / revisiones |
 | `blueprint-tech` | Plano de ingeniería con métricas monoespaciadas | Mecánica / electrónica / embebidos |
 
-Usa `--lang` para elegir el idioma predeterminado (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`). Todas las páginas incluyen selector en el pie, soportan enlaces `?lang=en` y aceptan campos `"i18n"` opcionales en `projects.json`.
+Usa `--lang` para elegir el idioma predeterminado (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` con RTL) o `auto` para detectar el idioma del navegador. Todas las páginas incluyen selector en el pie, soportan enlaces `?lang=en` y aceptan campos `"i18n"` opcionales en `projects.json`.
 
 ---
 

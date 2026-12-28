@@ -43,7 +43,7 @@ Run:
 python3 build.py --config projects.json --theme <chosen-theme-or-css-path> --lang <lang> --base-url https://<username>.github.io
 ```
 Optional flags:
-- `--lang <code>`: Default UI language across **8 built-in languages** (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`). Every generated page includes a compact footer language switcher, remembers user preference via `localStorage`, and supports `?lang=<code>` URL sharing.
+- `--lang <code>`: Default UI language across **11 built-in languages** (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` with RTL support) or `auto` to follow the visitor's browser language. Every generated page includes a compact footer language switcher, auto-switches when a visitor's browser matches a configured `"i18n"` entry, remembers preference via `localStorage`, and supports `?lang=<code>` URL sharing.
 - Per-owner / per-project `"i18n"`: Optionally provide translated `title`, `subtitle`, `eyebrow`, `summary`, `footer`, `team`, or `metrics` keyed by language code (untranslated fields fall back cleanly to defaults).
 - `--serve [PORT]`: Preview locally with built-in HTTP 206 Range seeking (default port `8090`).
 - `--hdr-to-sdr`: Tone-map HLG/PQ HDR videos to BT.709 SDR if the user reports washed-out colors on older screens.

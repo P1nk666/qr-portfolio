@@ -18,7 +18,7 @@
 html, body { margin: 0; padding: 0; min-height: 100%; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
@@ -111,19 +111,23 @@ body {
   text-align: center;
   background: transparent;
 }
-.metric + .metric { border-left: 1px solid var(--rule); }
+.metric + .metric { border-inline-start: 1px solid var(--rule); }
 .metric-val {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(0.88rem, 3.6vw, 1.3rem);
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.metric-lbl { margin-top: 3px; font-size: clamp(0.60rem, 2.3vw, 0.74rem); color: var(--ink-secondary); white-space: nowrap; }
+.metric-lbl { margin-top: 3px; font-size: clamp(0.60rem, 2.3vw, 0.74rem); color: var(--ink-secondary); white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
 
-.intro-card { padding: 14px 16px; border: 0; border-left: 3px solid var(--accent); border-radius: 0; }
+.intro-card { padding: 14px 16px; border: 0; border-inline-start: 3px solid var(--accent); border-radius: 0; }
 .intro-card h2 { margin: 0 0 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
-.intro-card p { margin: 0; font-size: clamp(0.82rem, 3.05vw, 0.95rem); line-height: 1.7; color: var(--ink); text-align: justify; }
+.intro-card p { margin: 0; font-size: clamp(0.82rem, 3.05vw, 0.95rem); line-height: 1.7; color: var(--ink); text-align: start; hyphens: auto; overflow-wrap: break-word; }
+:lang(zh) .intro-card p, :lang(ja) .intro-card p { text-align: justify; text-justify: inter-ideograph; hyphens: none; }
+[dir="rtl"] .nav-arrow { display: inline-block; transform: scaleX(-1); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .grid.is-single { grid-template-columns: minmax(0, 520px); justify-content: center; }

@@ -3,10 +3,13 @@
 
 Zero external CDN dependencies. Free static output ready for GitHub Pages / Cloudflare Pages.
 """
+from __future__ import annotations
+
 import argparse
 import functools
 import html
 import http.server
+import io
 import json
 import mimetypes
 import os
@@ -150,7 +153,57 @@ I18N = {
         "copy_link": "Link kopieren",
         "copied": "Kopiert ✓",
     },
+    "pt": {
+        "label": "Português",
+        "portfolio": "Portfólio",
+        "qr_center": "Central QR",
+        "qr_sub": "Códigos QR em alta resolução prontos para currículo e slides",
+        "home_qr": "Início",
+        "all_projects": "Projetos",
+        "back_home": "Voltar",
+        "overview": "Resumo",
+        "play_label": "Reproduzir vídeo demo",
+        "fallback_prefix": "Reprodução integrada indisponível. ",
+        "fallback_link": "Abrir vídeo diretamente",
+        "download_qr": "Baixar QR",
+        "copy_link": "Copiar link",
+        "copied": "Copiado ✓",
+    },
+    "ru": {
+        "label": "Русский",
+        "portfolio": "Портфолио",
+        "qr_center": "QR-центр",
+        "qr_sub": "QR-коды высокого разрешения для резюме и презентаций",
+        "home_qr": "Главная",
+        "all_projects": "Проекты",
+        "back_home": "Назад",
+        "overview": "О проекте",
+        "play_label": "Воспроизвести демо-видео",
+        "fallback_prefix": "Встроенное воспроизведение недоступно. ",
+        "fallback_link": "Открыть видео напрямую",
+        "download_qr": "Скачать QR",
+        "copy_link": "Копировать ссылку",
+        "copied": "Скопировано ✓",
+    },
+    "ar": {
+        "label": "العربية",
+        "portfolio": "معرض الأعمال",
+        "qr_center": "مركز QR",
+        "qr_sub": "رموز QR عالية الدقة جاهزة للسيرة الذاتية والعروض التقديمية",
+        "home_qr": "الرئيسية",
+        "all_projects": "المشاريع",
+        "back_home": "رجوع",
+        "overview": "نبذة",
+        "play_label": "تشغيل الفيديو التجريبي",
+        "fallback_prefix": "التشغيل المدمج غير متاح. ",
+        "fallback_link": "افتح الفيديو مباشرة",
+        "download_qr": "تحميل QR",
+        "copy_link": "نسخ الرابط",
+        "copied": "تم النسخ ✓",
+    },
 }
+
+RTL_LANGS = {"ar"}
 
 LANG_ALIASES = {
     "zh": "zh-CN",
@@ -177,21 +230,33 @@ LANG_ALIASES = {
     "fr-fr": "fr",
     "de": "de",
     "de-de": "de",
+    "pt": "pt",
+    "pt-br": "pt",
+    "pt-pt": "pt",
+    "ru": "ru",
+    "ru-ru": "ru",
+    "ar": "ar",
+    "ar-sa": "ar",
+    "ar-ae": "ar",
+    "ar-eg": "ar",
 }
 
 
-def normalize_lang(code: str | None) -> str:
+def normalize_lang(code: str | None, allow_auto: bool = False) -> str:
     if code is None:
         return "zh-CN"
     if not isinstance(code, str) or not code.strip():
         raise ValueError(f"Invalid language code: {code!r} (supported: {', '.join(I18N)})")
     key = code.strip().lower().replace("_", "-")
+    if allow_auto and key == "auto":
+        return "auto"
     if key in LANG_ALIASES:
         return LANG_ALIASES[key]
     for supported in I18N:
         if supported.lower() == key:
             return supported
-    raise ValueError(f"Unsupported language {code!r}. Supported: {', '.join(I18N)}")
+    hint = ", auto" if allow_auto else ""
+    raise ValueError(f"Unsupported language {code!r}. Supported: {', '.join(I18N)}{hint}")
 
 
 def normalize_i18n_map(raw: object, label: str) -> dict[str, dict]:
@@ -228,11 +293,14 @@ def build_i18n_script(
     default_lang: str,
     content_i18n: dict[str, dict[str, str]],
     title_i18n: dict[str, str],
+    auto_detect: bool = False,
 ) -> str:
     payload = safe_json_for_script({
         "defaultLang": default_lang,
         "ui": I18N,
         "aliases": LANG_ALIASES,
+        "rtl": sorted(RTL_LANGS),
+        "autoDetect": auto_detect,
         "content": content_i18n,
         "titles": title_i18n,
     })
@@ -248,6 +316,18 @@ def build_i18n_script(
     var keys = Object.keys(DATA.ui);
     for (var i = 0; i < keys.length; i++) {{
       if (keys[i].toLowerCase() === k) return keys[i];
+    }}
+    return null;
+  }};
+  var detectBrowserLang = function () {{
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) {{
+      var raw = list[i];
+      if (!raw) continue;
+      var exact = normalize(raw);
+      if (exact) return exact;
+      var primary = normalize(String(raw).split(/[-_]/)[0]);
+      if (primary) return primary;
     }}
     return null;
   }};
@@ -273,6 +353,7 @@ def build_i18n_script(
     var dict = DATA.ui[code] || DATA.ui[DATA.defaultLang];
     var cMap = DATA.content[code] || {{}};
     document.documentElement.lang = code;
+    document.documentElement.dir = (DATA.rtl.indexOf(code) !== -1 ? 'rtl' : 'ltr');
     window.__QR_I18N_COPIED__ = dict.copied;
     if (DATA.titles && DATA.titles[code]) {{
       document.title = DATA.titles[code];
@@ -309,7 +390,11 @@ def build_i18n_script(
   try {{
     savedLang = normalize(window.localStorage.getItem(STORAGE_KEY));
   }} catch (e) {{}}
-  var initial = queryLang || savedLang || normalize(document.documentElement.lang) || DATA.defaultLang;
+  var browserLang = detectBrowserLang();
+  var autoPick = (browserLang && (DATA.autoDetect || (DATA.content[browserLang] && Object.keys(DATA.content[browserLang]).length > 0)))
+    ? browserLang
+    : null;
+  var initial = queryLang || savedLang || autoPick || normalize(document.documentElement.lang) || DATA.defaultLang;
   apply(initial);
   document.querySelectorAll('.lang-select').forEach(function (sel) {{
     sel.addEventListener('change', function () {{
@@ -528,8 +613,20 @@ def transcode_video(
     }
 
 
+def save_qr_svg(qr, out_path: Path) -> None:
+    """Save a QR SVG with an explicit white background so it stays scannable in dark mode."""
+    from qrcode.image.svg import SvgPathImage
+    img = qr.make_image(image_factory=SvgPathImage)
+    buf = io.BytesIO()
+    img.save(buf)
+    svg = buf.getvalue().decode("utf-8")
+    if 'fill="#ffffff"' not in svg and "<path " in svg:
+        svg = svg.replace("<path ", '<rect width="100%" height="100%" fill="#ffffff"/><path ', 1)
+    out_path.write_text(svg, encoding="utf-8")
+
+
 def make_qr(url: str, qr_dir: Path, stem: str) -> str:
-    """Create a high-res QR PNG (requires Pillow) or fall back to pure-Python SVG."""
+    """Create a high-res QR PNG (requires Pillow) or fall back to pure-Python white-backed SVG."""
     try:
         import qrcode
     except ImportError as exc:
@@ -553,10 +650,8 @@ def make_qr(url: str, qr_dir: Path, stem: str) -> str:
         img.save(qr_dir / filename)
         return filename
     except ImportError:
-        from qrcode.image.svg import SvgPathImage
         filename = f"{stem}.svg"
-        img = qr.make_image(image_factory=SvgPathImage)
-        img.save(qr_dir / filename)
+        save_qr_svg(qr, qr_dir / filename)
         return filename
 
 
@@ -662,6 +757,15 @@ def esc_multiline(v: str) -> str:
     return "<br>".join(esc(line) for line in str(v or "").splitlines())
 
 
+FAVICON_DATA_URI = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+    "%3Crect width='64' height='64' rx='16' fill='%230071e3'/%3E"
+    "%3Cpath d='M26 20l20 12-20 12z' fill='%23ffffff'/%3E"
+    "%3C/svg%3E"
+)
+
+
 def page_shell(
     title: str,
     css: str,
@@ -670,17 +774,35 @@ def page_shell(
     og_image: str = "",
     extra_script: str = "",
     lang: str = "zh-CN",
+    url: str = "",
 ) -> str:
-    meta_desc = f'<meta name="description" content="{esc(description)}">\n<meta property="og:description" content="{esc(description)}">' if description else ""
-    meta_img = f'<meta property="og:image" content="{esc(og_image)}">' if og_image else ""
+    page_dir = "rtl" if lang in RTL_LANGS else "ltr"
+    meta_desc = (
+        f'<meta name="description" content="{esc(description)}">\n'
+        f'<meta property="og:description" content="{esc(description)}">\n'
+        f'<meta name="twitter:description" content="{esc(description)}">'
+        if description else ""
+    )
+    meta_img = (
+        f'<meta property="og:image" content="{esc(og_image)}">\n'
+        f'<meta name="twitter:image" content="{esc(og_image)}">'
+        if og_image else ""
+    )
+    meta_url = f'<meta property="og:url" content="{esc(url)}">' if url else ""
+    tw_card = "summary_large_image" if og_image else "summary"
     return f"""<!DOCTYPE html>
-<html lang="{esc(lang)}">
+<html lang="{esc(lang)}" dir="{page_dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
+{meta_url}
+<meta name="twitter:card" content="{tw_card}">
+<meta name="twitter:title" content="{esc(title)}">
 {meta_desc}
 {meta_img}
 <title>{esc(title)}</title>
@@ -798,7 +920,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build mobile/WeChat-ready portfolio site & QR codes")
     parser.add_argument("--config", default="projects.json", help="Path to projects.json config file")
     parser.add_argument("--theme", help="Theme name from themes/ or path to a custom .css file")
-    parser.add_argument("--lang", help=f"Default UI language ({', '.join(I18N)})")
+    parser.add_argument("--lang", help=f"Default UI language ({', '.join(I18N)}, or 'auto')")
     parser.add_argument("--base-url", help="Override owner.base_url (e.g. https://user.github.io)")
     parser.add_argument("--out", default="site", help="Output directory (default: site)")
     parser.add_argument("--max-mb", type=float, default=DEFAULT_MAX_MB, help="Target max video size in MB (default: 22)")
@@ -847,7 +969,9 @@ def main() -> None:
         raise ValueError("Config 'projects' must be a non-empty list")
 
     cfg_dir = cfg_path.parent
-    default_lang = normalize_lang(args.lang if args.lang is not None else cfg.get("lang"))
+    lang_setting = normalize_lang(args.lang if args.lang is not None else cfg.get("lang"), allow_auto=True)
+    auto_detect = (lang_setting == "auto")
+    default_lang = "en" if auto_detect else lang_setting
     t = I18N[default_lang]
     owner_i18n = normalize_i18n_map(owner.get("i18n"), "owner.i18n")
     theme_name = args.theme or cfg.get("theme") or "liquid-glass"
@@ -964,8 +1088,9 @@ def main() -> None:
             home_body,
             description=owner.get("subtitle") or owner.get("title", ""),
             og_image=first_poster,
-            extra_script=build_i18n_script(default_lang, home_content_i18n, home_titles),
+            extra_script=build_i18n_script(default_lang, home_content_i18n, home_titles, auto_detect=auto_detect),
             lang=default_lang,
+            url=f"{base_url}/",
         ),
         encoding="utf-8",
     )
@@ -982,8 +1107,8 @@ def main() -> None:
             nxt_title = esc(nxt["title"])
             nav_html = f"""
 <nav class="nav">
-  <a class="pill" href="../../">← <span data-i18n="all_projects">{esc(t["all_projects"])}</span></a>
-  <a class="pill" href="../{esc(nxt["slug"])}/"><span data-content-key="next:title">{nxt_title}</span> →</a>
+  <a class="pill" href="../../"><span class="nav-arrow" aria-hidden="true">←</span> <span data-i18n="all_projects">{esc(t["all_projects"])}</span></a>
+  <a class="pill" href="../{esc(nxt["slug"])}/"><span data-content-key="next:title">{nxt_title}</span> <span class="nav-arrow" aria-hidden="true">→</span></a>
 </nav>"""
 
         eyebrow = f'<p class="eyebrow" data-content-key="eyebrow" data-multiline>{esc_multiline(p["eyebrow"])}</p>' if p.get("eyebrow") else ""
@@ -1064,9 +1189,18 @@ def main() -> None:
 {summary_block}
 <footer class="foot"><span data-content-key="footer">{esc(footer_text)}</span><span class="foot-sep" aria-hidden="true">·</span>{lang_select}</footer>
 """
-        scripts = (PLAY_SCRIPT if p["_video"] else "") + build_i18n_script(default_lang, detail_content_i18n, detail_titles)
+        scripts = (PLAY_SCRIPT if p["_video"] else "") + build_i18n_script(default_lang, detail_content_i18n, detail_titles, auto_detect=auto_detect)
         (p_dir / "index.html").write_text(
-            page_shell(detail_titles[default_lang], css, detail_body, description=desc, og_image=og_img, extra_script=scripts, lang=default_lang),
+            page_shell(
+                detail_titles[default_lang],
+                css,
+                detail_body,
+                description=desc,
+                og_image=og_img,
+                extra_script=scripts,
+                lang=default_lang,
+                url=f"{base_url}/p/{slug}/",
+            ),
             encoding="utf-8",
         )
 
@@ -1114,7 +1248,7 @@ def main() -> None:
     }
     qr_body = f"""
 <nav class="nav">
-  <a class="pill" href="../">← <span data-i18n="back_home">{esc(t["back_home"])}</span></a>
+  <a class="pill" href="../"><span class="nav-arrow" aria-hidden="true">←</span> <span data-i18n="back_home">{esc(t["back_home"])}</span></a>
 </nav>
 <header class="hero-head">
   <p class="eyebrow" data-content-key="owner.name">{esc(owner["name"])}</p>
@@ -1129,12 +1263,13 @@ def main() -> None:
             qr_titles[default_lang],
             css,
             qr_body,
-            extra_script=build_i18n_script(default_lang, qr_content_i18n, qr_titles) + COPY_SCRIPT,
+            extra_script=build_i18n_script(default_lang, qr_content_i18n, qr_titles, auto_detect=auto_detect) + COPY_SCRIPT,
             lang=default_lang,
+            url=f"{base_url}/qr/",
         ),
         encoding="utf-8",
     )
-    print(f"[done] Built {len(built_projects)} project(s) | theme={theme_name} | lang={default_lang} | base_url={base_url} | out={out_dir}")
+    print(f"[done] Built {len(built_projects)} project(s) | theme={theme_name} | lang={lang_setting} | base_url={base_url} | out={out_dir}")
 
     if args.serve is not None:
         serve_dir(out_dir, args.serve)

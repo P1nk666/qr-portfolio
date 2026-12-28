@@ -1,10 +1,10 @@
 # qr-portfolio
 
-[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 **Turn any competition or project demo video into a free, instant-play mobile showcase page + high-res resume QR code.**
 
-`MIT License` · `Zero Server` · `Free Forever` · `Any Camera / Browser / WeChat Ready` · `8 Languages` · `AI-Agent Friendly`
+`MIT License` · `Zero Server` · `Free Forever` · `Any Camera / Browser / WeChat Ready` · `11 Languages` · `AI-Agent Friendly`
 
 > **100% free** on GitHub Pages or Cloudflare Pages—no Raspberry Pi or cloud server required. Ships as a **single zero-frontend-dependency Python script** plus an AI runbook ([AGENTS.md](../AGENTS.md)) so any coding agent can configure, build, verify, and deploy it for you.
 
@@ -22,7 +22,7 @@ and turn my demo video into a free showcase page with a high-res QR code that pl
 Video path: <path to your video>
 Project details: <PPT/PDF or project title, event name, 4 key metrics, and a short summary>
 Theme: Show me the 4 reference themes (or create a custom CSS theme)
-Default language: en (keep the 8-language footer switcher)
+Default language: en (keep the 11-language footer switcher)
 Deploy to free GitHub Pages (or Cloudflare Pages), verify HTTP 200 and video Range 206, and send me the QR PNG.
 ```
 
@@ -52,7 +52,7 @@ Deploy to free GitHub Pages (or Cloudflare Pages), verify HTTP 200 and video Ran
 | `academic-editorial` | Warm paper serif editorial style | Grad admissions / research / reviews |
 | `blueprint-tech` | Blueprint grid with monospace specs | Mechanical / EE / embedded projects |
 
-Use `--lang` to pick the default language (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`). Every page includes a compact footer language switcher, supports `?lang=<code>` links, and accepts optional `"i18n"` fields in `projects.json` for translated titles, metrics, and summaries.
+Use `--lang` to pick the default language (`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` with RTL) or `auto` to follow the visitor's browser language. Every page includes a compact footer language switcher, supports `?lang=<code>` links, and accepts optional `"i18n"` fields in `projects.json` for translated titles, metrics, and summaries.
 
 ---
 

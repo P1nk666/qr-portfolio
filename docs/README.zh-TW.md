@@ -1,10 +1,10 @@
 # qr-portfolio
 
-[简体中文](../README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[简体中文](../README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 **把任意比賽 / 專案示範影片，免費變成「正常掃碼都能直接看」的一屏展示頁 + 高解析度履歷二維碼。**
 
-`MIT License` · `0 伺服器` · `0 費用` · `手機相機 / 瀏覽器 / 微信掃碼都能看` · `8 種語言切換` · `AI 友善`
+`MIT License` · `0 伺服器` · `0 費用` · `手機相機 / 瀏覽器 / 微信掃碼都能看` · `11 種語言切換` · `AI 友善`
 
 > 全程 **0 元免費**（GitHub Pages / Cloudflare Pages），不需要樹莓派或雲端伺服器。**單一檔案、零前端依賴的 Python 建置腳本**，並附完整 AI 操作手冊（[AGENTS.md](../AGENTS.md)）——把倉庫與影片交給任意 AI 就能自動設定完成。
 
@@ -22,7 +22,7 @@
 影片路徑：<你的影片路徑>
 專案資訊：<簡報/PDF/或直接貼上專案名、比賽名稱、4 個核心數據與 100 字簡介>
 介面風格：介紹內建 4 套參考主題（或依我喜歡的風格自訂 CSS），
-預設語言：zh-TW（並保留頁腳 8 語言切換）
+預設語言：zh-TW（並保留頁腳 11 語言切換）
 部署到免費的 GitHub Pages（或 Cloudflare Pages），驗證 HTTP 200 與影片 Range 206 後把二維碼 PNG 給我。
 ```
 
@@ -52,7 +52,7 @@
 | `academic-editorial` | 學術極簡雜誌風（襯線標題、暖白紙感） | 推甄 / 高校評審 / 研究報告 |
 | `blueprint-tech` | 硬體工程藍圖風（深藍網格、等寬數據） | 機械 / 電子 / 嵌入式競賽 |
 
-支援 `--lang` 指定預設語言（`zh-CN` / `zh-TW` / `en` / `ja` / `ko` / `es` / `fr` / `de`），頁腳內建切換選單並支援 `?lang=en` 網址分享，也可在 `projects.json` 加上選填的 `"i18n"` 欄位提供多語內容。
+支援 `--lang` 指定預設語言（`zh-CN` / `zh-TW` / `en` / `ja` / `ko` / `es` / `fr` / `de` / `pt` / `ru` / `ar`，支援 RTL）或 `auto` 自動跟隨瀏覽器語言，頁腳內建切換選單並支援 `?lang=en` 網址分享，也可在 `projects.json` 加上選填的 `"i18n"` 欄位提供多語內容。
 
 ---
 

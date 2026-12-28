@@ -2,10 +2,18 @@
   "owner": {
     "name": "Your Name",
     "title": "个人项目与竞赛作品集",
-    "subtitle": "扫码直达项目实机演示",
-    "base_url": "https://<your-username>.github.io"
+    "subtitle": "正常扫码即可查看实机演示",
+    "base_url": "https://<your-username>.github.io",
+    "i18n": {
+      "en": {
+        "name": "Your Name",
+        "title": "Project & Competition Portfolio",
+        "subtitle": "Scan to watch live demos instantly"
+      }
+    }
   },
   "theme": "liquid-glass",
+  "lang": "zh-CN",
   "projects": [
     {
       "slug": "project-01",
@@ -21,7 +29,23 @@
       ],
       "team": "示例战队",
       "footer": "示例战队 · 示例大学",
-      "source_video": "raw_videos/demo.mp4"
+      "source_video": "raw_videos/demo.mp4",
+      "i18n": {
+        "en": {
+          "eyebrow": "2026 National Engineering Competition\nSample Track",
+          "title": "Sample Project",
+          "subtitle": "One-line summary of what your system does",
+          "summary": "A concise 45–65 word overview describing the problem, core hardware or software design, and verified results so reviewers can scan and absorb everything on one mobile screen.",
+          "metrics": [
+            { "value": "±1 mm", "label": "Accuracy" },
+            { "value": "1200 g", "label": "Payload" },
+            { "value": "12.5 kg", "label": "Weight" },
+            { "value": "200 Hz", "label": "Control Rate" }
+          ],
+          "team": "Sample Team",
+          "footer": "Sample Team · Sample University"
+        }
+      }
     }
   ]
 }

@@ -54,7 +54,7 @@
 html, body { margin: 0; padding: 0; min-height: 100%; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   background-color: var(--bg);
   background-image:
     radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
@@ -204,13 +204,15 @@ body {
 @media (min-width: 640px) { .metrics { gap: 12px; margin-bottom: 16px; } }
 .metric { padding: 10px 4px; text-align: center; border-radius: 16px; }
 @media (min-width: 640px) { .metric { padding: 16px 12px; border-radius: 20px; } }
-.metric-val { font-size: clamp(0.88rem, 3.6vw, 1.32rem); font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); line-height: 1.18; }
-.metric-lbl { margin-top: 3px; font-size: clamp(0.60rem, 2.35vw, 0.76rem); font-weight: 500; white-space: nowrap; color: var(--ink-secondary); }
+.metric-val { font-size: clamp(0.88rem, 3.6vw, 1.32rem); font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); line-height: 1.18; }
+.metric-lbl { margin-top: 3px; font-size: clamp(0.60rem, 2.35vw, 0.76rem); font-weight: 500; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; color: var(--ink-secondary); }
 
 .intro-card { padding: 13px 15px 14px; border-radius: 20px; }
 @media (min-width: 640px) { .intro-card { padding: 20px 24px 22px; border-radius: 24px; } }
 .intro-card h2 { margin: 0 0 5px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-secondary); }
-.intro-card p { margin: 0; font-size: clamp(0.80rem, 3.0vw, 0.94rem); line-height: 1.62; color: var(--ink); text-align: justify; text-justify: inter-ideograph; }
+.intro-card p { margin: 0; font-size: clamp(0.80rem, 3.0vw, 0.94rem); line-height: 1.62; color: var(--ink); text-align: start; hyphens: auto; overflow-wrap: break-word; }
+:lang(zh) .intro-card p, :lang(ja) .intro-card p { text-align: justify; text-justify: inter-ideograph; hyphens: none; }
+[dir="rtl"] .nav-arrow { display: inline-block; transform: scaleX(-1); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .grid.is-single { grid-template-columns: minmax(0, 520px); justify-content: center; }

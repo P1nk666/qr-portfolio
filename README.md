@@ -1,6 +1,6 @@
 # qr-portfolio
 
-**简体中文** · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Deutsch](docs/README.de.md)
+**简体中文** · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Deutsch](docs/README.de.md) · [Português](docs/README.pt.md) · [Русский](docs/README.ru.md) · [العربية](docs/README.ar.md)
 
 **把任意比赛 / 项目演示视频，免费变成「正常扫码都能直接看」的一屏展示页 + 高清简历二维码。**
 
@@ -65,8 +65,8 @@
 
 - `--list-themes`：查看内置 4 套参考主题
 - `--theme /path/to/custom.css`：使用自定义样式文件
-- `--lang zh-CN`：设置默认界面语言（内置 **8 种常用语言**：`zh-CN` / `zh-TW` / `en` / `ja` / `ko` / `es` / `fr` / `de`）；页面页脚自带切换菜单，也支持直接用 `?lang=en` 链接分享
-- `projects.json` 可选字段 `"i18n"`：在 `owner` 或单个项目里按语言填翻译（如 `"i18n": { "en": { "title": "...", "summary": "..." } }`），切换语言时内容同步切换，未填字段自动回退默认文字
+- `--lang zh-CN`：设置默认界面语言（内置 **11 种全球常用语言**：`zh-CN` / `zh-TW` / `en` / `ja` / `ko` / `es` / `fr` / `de` / `pt` / `ru` / `ar`，支持阿拉伯语 RTL）；传 `--lang auto` 可自动跟随访客浏览器语言；页面页脚自带切换菜单，也支持直接用 `?lang=en` 链接分享
+- `projects.json` 可选字段 `"i18n"`：在 `owner` 或单个项目里按语言填翻译（如 `"i18n": { "en": { "title": "...", "summary": "..." } }`），当访客浏览器匹配已配置翻译的语言时会自动切换，未填字段自动回退默认文字
 - `--max-mb 22`：目标视频体积上限（默认 22MB）
 - `--hdr-to-sdr`：若原片是 iPhone HLG/PQ HDR 且旧电脑偏灰，自动做 BT.709 SDR 色调映射
 - `--serve [PORT]`：内置 **HTTP 206 断点续传**预览服务器（默认端口 `8090`），无需 Nginx/Docker

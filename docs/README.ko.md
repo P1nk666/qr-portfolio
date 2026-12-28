@@ -1,10 +1,10 @@
 # qr-portfolio
 
-[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 **대회·프로젝트 데모 영상을 무료 모바일 한 화면 소개 페이지와 고해상도 이력서 QR 코드로 변환합니다.**
 
-`MIT License` · `서버 불필요` · `완전 무료` · `카메라 / 브라우저 / WeChat 스캔 바로 재생` · `8개 언어 전환` · `AI 친화적`
+`MIT License` · `서버 불필요` · `완전 무료` · `카메라 / 브라우저 / WeChat 스캔 바로 재생` · `11개 언어 전환` · `AI 친화적`
 
 > GitHub Pages / Cloudflare Pages에 **0원 무료**로 배포할 수 있습니다. **단일 Python 스크립트**와 AI 실행 매뉴얼([AGENTS.md](../AGENTS.md))이 포함되어 있어 AI 에이전트에게 맡기면 자동으로 설정·배포됩니다.
 
@@ -22,7 +22,7 @@ https://github.com/P1nk666/qr-portfolio 의 AGENTS.md 를 읽고,
 영상 경로: <영상 파일 경로>
 프로젝트 정보: <PPT/PDF 또는 프로젝트명, 대회명, 핵심 지표 4개, 짧은 소개>
 테마: 기본 4가지 참고 테마 소개(또는 커스텀 CSS)
-기본 언어: ko (하단 8개 언어 전환 유지)
+기본 언어: ko (하단 11개 언어 전환 유지)
 무료 GitHub Pages(또는 Cloudflare Pages)에 배포하고 HTTP 200 및 Range 206 확인 후 QR PNG를 전달해줘.
 ```
 
@@ -52,7 +52,7 @@ https://github.com/P1nk666/qr-portfolio 의 AGENTS.md 를 읽고,
 | `academic-editorial` | 따뜻한 종이·세리프 매거진 스타일 | 대학원 진학 / 연구 발표 / 심사 자료 |
 | `blueprint-tech` | 블루프린트 그리드 & 고정폭 지표 | 기계 / 전자 / 임베디드 프로젝트 |
 
-`--lang` 옵션으로 기본 언어(`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`)를 지정할 수 있으며, 하단 전환 메뉴, `?lang=en` 링크 공유, `projects.json` 의 선택적 `"i18n"` 번역 필드를 모두 지원합니다.
+`--lang` 옵션으로 기본 언어(`zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` RTL 지원) 또는 `auto`(브라우저 언어 자동 감지)를 지정할 수 있으며, 하단 전환 메뉴, `?lang=en` 링크 공유, `projects.json` 의 선택적 `"i18n"` 번역 필드를 모두 지원합니다.
 
 ---
 
