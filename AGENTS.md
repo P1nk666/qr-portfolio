@@ -12,8 +12,9 @@ python3 -c "import qrcode, PIL; print('OK')"
 ```
 If missing:
 - **Ubuntu / Debian**: `sudo apt-get update && sudo apt-get install -y ffmpeg python3-qrcode python3-pil`
-- **macOS**: `brew install ffmpeg && python3 -m pip install qrcode pillow`
-- **Windows**: `winget install Gyan.FFmpeg` and `pip install qrcode pillow`
+- **macOS**: `brew install ffmpeg && python3 -m pip install -r requirements.txt`
+- **Windows**: `winget install Gyan.FFmpeg` and `pip install -r requirements.txt`
+*(If Pillow is unavailable, `build.py` automatically falls back to pure-Python SVG QR codes.)*
 
 ## 2. Gather Project Content (Do Not Fabricate)
 Ask for or read from the user's files (PPT, PDF, notes, video):
@@ -41,6 +42,16 @@ Run:
 ```bash
 python3 build.py --config projects.json --theme <chosen-theme-or-css-path> --base-url https://<username>.github.io
 ```
+Optional flags:
+- `--serve [PORT]`: Preview locally with built-in HTTP 206 Range seeking (default port `8090`).
+- `--hdr-to-sdr`: Tone-map HLG/PQ HDR videos to BT.709 SDR if the user reports washed-out colors on older screens.
+- Per-project `"poster_time"` (seconds): Override automatic non-black thumbnail selection.
+
+Built-in compatibility guarantees (no extra work needed):
+- Silent/no-audio videos, portrait/vertical videos, odd dimensions, VFR/60fps inputs, and Chinese/space filenames are handled automatically.
+- `metrics` accepts 0–4 items and auto-adjusts `--cols`.
+- Stale outputs from removed/renamed slugs are automatically pruned.
+- QR codes auto-fallback to SVG if Pillow is missing.
 
 Confirm:
 - `ffprobe` on `site/media/<slug>.mp4` shows `h264`, `yuv420p`, `aac`.

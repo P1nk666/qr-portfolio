@@ -63,20 +63,24 @@
 
 ### 1. 安装依赖
 - **Ubuntu / Debian**: `sudo apt install -y ffmpeg python3-qrcode python3-pil`
-- **macOS**: `brew install ffmpeg && pip3 install qrcode pillow`
-- **Windows**: `winget install Gyan.FFmpeg` && `pip install qrcode pillow`
+- **macOS**: `brew install ffmpeg && pip3 install -r requirements.txt`
+- **Windows**: `winget install Gyan.FFmpeg` && `pip install -r requirements.txt`
 
-### 2. 配置并构建
+*(如果没有安装 `Pillow`，二维码会自动无痛回退为纯矢量 SVG，不会报错中断。)*
+
+### 2. 配置并构建（支持本地一键预览）
 ```bash
 cp projects.example.json projects.json
-# 编辑 projects.json，填入你的视频路径、项目名称、4 个指标和精简简介
-python3 build.py --theme liquid-glass --base-url https://<你的用户名>.github.io
+# 编辑 projects.json，填入你的视频路径、项目名称、1～4 个指标和精简简介
+python3 build.py --theme liquid-glass --base-url https://<你的用户名>.github.io --serve 8090
 ```
 
-查看内置主题列表：
-```bash
-python3 build.py --list-themes
-```
+常用可选参数：
+- `--list-themes`：查看内置 4 套参考主题
+- `--theme /path/to/custom.css`：使用你自己的样式文件
+- `--hdr-to-sdr`：若原片是 iPhone HLG/PQ HDR 且在旧电脑上发灰，自动做色调映射转 SDR
+- `--serve [PORT]`：内置支持 **HTTP 206 断点续传**的轻量预览服务器（默认端口 `8090`），不装 Nginx/Docker 也能在电脑上测视频拖动进度条
+- 项目配置里支持可选字段 `"poster_time": 2.5` 手动指定封面帧秒数（默认自动跳过黑屏淡入帧）
 
 输出全在 `site/` 目录里：
 - `site/index.html`：作品集总首页
@@ -97,9 +101,16 @@ bash scripts/verify.sh
 ```
 会自动生成一个 3 秒测试视频，跑通全部 4 套内置主题的转码、封面、HTML 与二维码校验。
 
-## 常见踩坑备忘
+## 已提前解决的兼容性与格式坑
+- **手机拍的 HEVC/H.265、60fps/VFR、奇数分辨率录屏**：统一转成恒定 30fps、`H.264 (yuv420p) + AAC + faststart`，强制偶数宽高并等比缩放至 `1280×1280` 内，竖屏视频自动加 `is-portrait` 适配一屏。
+- **无音轨视频**（仿真录屏 / CAD 动画）：自动识别并使用 `-an`，不会报错。
+- **中文路径与带空格文件名**：完整支持（如 `测试 演示 视频.mov`）。
+- **安卓微信 X5 劫持弹窗播放 & iOS 自动全屏**：内置 `playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"`，并保留直链播放兜底。
+- **转发微信聊天卡片预览**：自动生成 `og:title` / `og:description` / `og:image`。
+- **老浏览器不支持毛玻璃**：`liquid-glass` / `blueprint-tech` 自带 `@supports not (backdrop-filter)` 不透明高对比度兜底。
+- **重命名或删除项目**：自动清理 `site/` 里遗留的旧页面、旧视频和旧二维码，避免仓库越积越大。
 - **微信扫出旧页面？** GitHub Pages 默认带 `max-age=600`（10 分钟缓存），二维码本身不用重生成；测试时点微信右上角 `...` → **刷新**即可，首次扫码的人永远直接看到最新版。
-- **原视频是 iPhone HLG HDR？** 大多数现代手机播放色彩正常；如果在部分旧电脑上觉得偏灰，可在 `ffmpeg` 参数中额外加 HDR→SDR 色调映射滤镜。
+- **原视频是 iPhone HLG HDR？** 大多数现代手机播放色彩正常；若在部分旧电脑上觉得偏灰，加上 `--hdr-to-sdr` 重跑即可（需 `ffmpeg` 支持 `zscale`/`tonemap`）。
 - **视频超过 22MB 怎么办？** `build.py` 会按时长自动计算码率压到 22MB 以内（1～2 分钟 720p/1080p 很清晰）；如果视频很长，建议剪辑出 30～90 秒精华演示片段放在简历二维码里，审核老师看得更舒服。
 
 ## License

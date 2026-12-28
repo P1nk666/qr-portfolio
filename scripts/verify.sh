@@ -3,15 +3,31 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+SERVER_PID=""
+cleanup() {
+  if [ -n "$SERVER_PID" ] && kill -0 "$SERVER_PID" 2>/dev/null; then
+    kill "$SERVER_PID" 2>/dev/null || true
+    wait "$SERVER_PID" 2>/dev/null || true
+  fi
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
 
-echo "=== Generating 3s synthetic sample video ==="
-ffmpeg -y -f lavfi -i "testsrc2=size=1280x720:rate=30:duration=3" \
+echo "=== 1. Generate synthetic test media ==="
+# Landscape video with audio
+ffmpeg -y -nostdin -f lavfi -i "testsrc2=size=1280x720:rate=30:duration=3" \
   -f lavfi -i "sine=frequency=440:duration=3" \
   -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest \
   "$TMP/demo.mp4" >/dev/null 2>&1
 
-cat > "$TMP/projects.json" <<EOF
+# Odd-dimension portrait silent video (no audio track, yuv444p allows odd dimensions!) + fade-in from black
+ffmpeg -y -nostdin -f lavfi -i "color=c=black:s=721x1281:d=0.4:r=60" \
+  -f lavfi -i "testsrc2=size=721x1281:rate=60:duration=2" \
+  -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,format=yuv444p" \
+  -c:v libx264 -pix_fmt yuv444p -an \
+  "$TMP/测试 演示 视频.mov" >/dev/null 2>&1
+
+cat > "$TMP/projects.json" <<'EOF'
 {
   "owner": {
     "name": "Demo Author",
@@ -40,7 +56,7 @@ cat > "$TMP/projects.json" <<EOF
 }
 EOF
 
-echo "=== Testing all built-in themes ==="
+echo "=== 2. Test all built-in themes ==="
 THEMES="$(python3 "$ROOT/build.py" --list-themes)"
 test -n "$THEMES"
 
@@ -53,14 +69,17 @@ for theme in $THEMES; do
   test -f "$OUT/index.html"
   test -f "$OUT/p/demo-bot/index.html"
   test -f "$OUT/qr/index.html"
-  test -f "$OUT/qr/home.png"
-  test -f "$OUT/qr/demo-bot.png"
   test -f "$OUT/media/demo-bot.jpg"
   test -f "$OUT/media/demo-bot.mp4"
+  ls "$OUT/qr/home."* "$OUT/qr/demo-bot."* >/dev/null
 
   grep -q '2026 National Engineering Contest<br>Robotics Track' "$OUT/p/demo-bot/index.html"
   grep -q 'Demo Team · Demo University' "$OUT/p/demo-bot/index.html"
   grep -q "Reference Theme: $theme" "$OUT/p/demo-bot/index.html"
+  grep -q 'x5-playsinline' "$OUT/p/demo-bot/index.html"
+  grep -q 'og:image' "$OUT/p/demo-bot/index.html"
+  grep -q 'object-fit: contain' "$OUT/p/demo-bot/index.html"
+  grep -q -- '--cols: 4;' "$OUT/p/demo-bot/index.html"
 
   CODEC="$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$OUT/media/demo-bot.mp4")"
   PIXFMT="$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of csv=p=0 "$OUT/media/demo-bot.mp4")"
@@ -73,5 +92,94 @@ for theme in $THEMES; do
   test "$BYTES" -lt $((25 * 1024 * 1024))
   echo "OK: $theme ($CODEC/$PIXFMT/$ACODEC, ${BYTES}B)"
 done
+
+echo "=== 3. Edge cases: portrait silent + Unicode path + 3/0 metrics + subpath + custom CSS ==="
+cat > "$TMP/custom.css" <<'EOF'
+/* Custom test theme */
+body { background: #ffffff; color: #111111; }
+EOF
+
+cat > "$TMP/edge.json" <<'EOF'
+{
+  "owner": {
+    "name": "Edge Test",
+    "title": "Edge Suite",
+    "subtitle": "Testing compatibility",
+    "base_url": "https://example.github.io/my-demo"
+  },
+  "projects": [
+    {
+      "slug": "vertical-silent",
+      "title": "竖屏无声测试",
+      "summary": "测试竖屏、无音轨、中文空格文件名和 3 个指标列。",
+      "metrics": [
+        { "value": "9:16", "label": "比例" },
+        { "value": "30 fps", "label": "帧率" },
+        { "value": "0", "label": "音轨" }
+      ],
+      "source_video": "测试 演示 视频.mov"
+    },
+    {
+      "slug": "no-metrics",
+      "title": "无指标测试",
+      "summary": "无视频、无指标的纯文字页。"
+    }
+  ]
+}
+EOF
+
+EDGE_OUT="$TMP/site-edge"
+python3 "$ROOT/build.py" --config "$TMP/edge.json" --theme "$TMP/custom.css" --out "$EDGE_OUT"
+
+test -f "$EDGE_OUT/p/vertical-silent/index.html"
+test -f "$EDGE_OUT/p/no-metrics/index.html"
+grep -q 'is-portrait' "$EDGE_OUT/p/vertical-silent/index.html"
+grep -q -- '--cols: 3;' "$EDGE_OUT/p/vertical-silent/index.html"
+grep -q 'https://example.github.io/my-demo/media/vertical-silent.jpg' "$EDGE_OUT/p/vertical-silent/index.html"
+grep -q 'Custom test theme' "$EDGE_OUT/p/vertical-silent/index.html"
+! grep -q 'class="metrics"' "$EDGE_OUT/p/no-metrics/index.html"
+
+VW="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$EDGE_OUT/media/vertical-silent.mp4")"
+VH="$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$EDGE_OUT/media/vertical-silent.mp4")"
+ACOUNT="$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$EDGE_OUT/media/vertical-silent.mp4" | wc -l)"
+test $((VW % 2)) -eq 0 && test $((VH % 2)) -eq 0 && test "$VH" -gt "$VW"
+test "$ACOUNT" -eq 0
+echo "OK: portrait silent (${VW}x${VH}, audio_streams=$ACOUNT)"
+
+echo "=== 4. Test stale slug pruning ==="
+cat > "$TMP/edge-pruned.json" <<'EOF'
+{
+  "owner": {
+    "name": "Edge Test",
+    "title": "Edge Suite",
+    "subtitle": "After prune",
+    "base_url": "https://example.github.io/my-demo"
+  },
+  "projects": [
+    {
+      "slug": "vertical-silent",
+      "title": "竖屏无声测试",
+      "summary": "保留此项目。",
+      "source_video": "测试 演示 视频.mov"
+    }
+  ]
+}
+EOF
+python3 "$ROOT/build.py" --config "$TMP/edge-pruned.json" --theme liquid-glass --out "$EDGE_OUT"
+test -d "$EDGE_OUT/p/vertical-silent"
+test ! -d "$EDGE_OUT/p/no-metrics"
+test ! -f "$EDGE_OUT/qr/no-metrics.png"
+echo "OK: stale slug pruned"
+
+echo "=== 5. Test built-in --serve HTTP 200 & Range 206 ==="
+PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
+python3 "$ROOT/build.py" --config "$TMP/edge-pruned.json" --out "$EDGE_OUT" --serve "$PORT" >/dev/null 2>&1 &
+SERVER_PID=$!
+sleep 1
+CODE_HTML="$(curl --noproxy '*' -sS -o /dev/null -w "%{http_code}" "http://127.0.0.1:${PORT}/p/vertical-silent/")"
+CODE_RANGE="$(curl --noproxy '*' -sS -r 0-511 -o /dev/null -w "%{http_code}" "http://127.0.0.1:${PORT}/media/vertical-silent.mp4")"
+test "$CODE_HTML" = "200"
+test "$CODE_RANGE" = "206"
+echo "OK: --serve HTML=$CODE_HTML, Range=$CODE_RANGE"
 
 echo "ALL_CHECKS_PASSED"
