@@ -6,7 +6,7 @@
 
 `MIT License` · `0 伺服器` · `0 費用` · `手機相機 / 瀏覽器 / 微信掃碼都能看` · `11 種語言切換` · `AI 友善`
 
-> 全程 **0 元免費**（GitHub Pages / Cloudflare Pages），不需要樹莓派或雲端伺服器。**單一檔案、零前端依賴的 Python 建置腳本**，並附完整 AI 操作手冊（[AGENTS.md](../AGENTS.md)）——把倉庫與影片交給任意 AI 就能自動設定完成。
+> 全程 **0 元免費**（GitHub Pages / Cloudflare Pages），無需自建或購買伺服器。**單一檔案、零前端依賴的 Python 建置腳本**，並附完整 AI 操作手冊（[AGENTS.md](../AGENTS.md)）——把倉庫與影片交給任意 AI 就能自動設定完成。
 
 ---
 

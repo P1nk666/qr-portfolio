@@ -6,7 +6,7 @@
 
 `MIT License` · `Zero Server` · `Free Forever` · `Any Camera / Browser / WeChat Ready` · `11 Languages` · `AI-Agent Friendly`
 
-> **100% free** on GitHub Pages or Cloudflare Pages—no Raspberry Pi or cloud server required. Ships as a **single zero-frontend-dependency Python script** plus an AI runbook ([AGENTS.md](../AGENTS.md)) so any coding agent can configure, build, verify, and deploy it for you.
+> **100% free** on GitHub Pages or Cloudflare Pages—no server or hosting bill required. Ships as a **single zero-frontend-dependency Python script** plus an AI runbook ([AGENTS.md](../AGENTS.md)) so any coding agent can configure, build, verify, and deploy it for you.
 
 ---
 

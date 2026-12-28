@@ -6,7 +6,7 @@
 
 `MIT License` · `0 服务器` · `0 费用` · `手机相机 / 浏览器 / 微信扫码都能看` · `AI 友好`
 
-> 全程 **0 元免费**（GitHub Pages / Cloudflare Pages），不需要树莓派或云服务器。**单文件、零前端依赖的 Python 构建脚本**，并附完整 AI 操作手册（`AGENTS.md` / `CLAUDE.md` / `SKILL.md`）——把仓库和视频交给任意 AI 就能自动配好。
+> 全程 **0 元免费**（GitHub Pages / Cloudflare Pages），无需自建或购买服务器。**单文件、零前端依赖的 Python 构建脚本**，并附完整 AI 操作手册（`AGENTS.md` / `CLAUDE.md` / `SKILL.md`）——把仓库和视频交给任意 AI 就能自动配好。
 
 ---
 
