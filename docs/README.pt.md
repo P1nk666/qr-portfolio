@@ -41,6 +41,14 @@ Publique no GitHub Pages (ou Cloudflare Pages), valide HTTP 200 e Range 206, e e
    - **GitHub Pages (Recomendado)**: Envie o conteúdo de `site/` para `main` no repositório público `<seu-usuario>.github.io`.
    - **Cloudflare Pages**: Arraste a pasta `site/` (limite gratuito de 25 MB por arquivo).
 
+### Como obter seu QR code (sem usar IA)
+
+Depois de rodar `build.py`, você tem **2 caminhos diretos**:
+1. **Na pasta local**: Abra `site/qr/` — `site/qr/<slug>.png` aponta para um projeto e `site/qr/home.png` para a página inicial (ou `.svg` com fundo branco se não houver Pillow). Pronto para currículo, slides ou PDF.
+2. **Na página Central QR**: Abra `http://127.0.0.1:8090/qr/` com `--serve`, ou `https://<seu-usuario>.github.io/qr/` após publicar (link no rodapé), e clique em **Baixar QR** ou **Copiar link**.
+
+> **Dica**: O QR code codifica sua `--base-url`. Enquanto `slug` e URL permanecerem iguais, você **não** precisa gerar o QR novamente ao atualizar texto, tema ou vídeo.
+
 ---
 
 ## 4 temas de referência (apenas referência, o gosto visual do autor é mediano, personalize livremente)

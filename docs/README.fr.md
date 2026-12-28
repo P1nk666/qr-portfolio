@@ -41,6 +41,14 @@ Déploie sur GitHub Pages (ou Cloudflare Pages), vérifie HTTP 200 et Range 206,
    - **GitHub Pages (Recommandé)** : Poussez le contenu de `site/` sur `main` dans le dépôt public `<votre-pseudo>.github.io`.
    - **Cloudflare Pages** : Glissez-déposez le dossier `site/` (limite gratuite de 25 Mo par fichier).
 
+### Comment récupérer votre QR code (sans IA)
+
+Après avoir lancé `build.py`, **2 options simples** s'offrent à vous :
+1. **Dans le dossier local** : Ouvrez `site/qr/` — `site/qr/<slug>.png` pointe vers un projet précis et `site/qr/home.png` vers l'accueil (ou un `.svg` à fond blanc sans Pillow). Prêt pour CV, slides ou PDF.
+2. **Via la page Centre QR** : Ouvrez `http://127.0.0.1:8090/qr/` avec `--serve`, ou `https://<votre-pseudo>.github.io/qr/` en ligne (lien en pied de page), puis cliquez sur **Télécharger QR** ou **Copier le lien**.
+
+> **Astuce** : Le QR code encode votre `--base-url`. Tant que le `slug` et l'URL ne changent pas, modifier le texte, le thème ou la vidéo ne nécessite **pas** de régénérer le QR code.
+
 ---
 
 ## 4 thèmes de référence inclus (à titre indicatif, les goûts visuels de l'auteur sont moyens, librement modifiables)

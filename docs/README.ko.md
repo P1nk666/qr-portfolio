@@ -41,6 +41,14 @@ https://github.com/P1nk666/qr-portfolio 의 AGENTS.md 를 읽고,
    - **GitHub Pages (추천)**: `site/` 내용을 공개 저장소 `<username>.github.io` 의 `main` 브랜치에 푸시합니다.
    - **Cloudflare Pages**: `site/` 폴더를 그대로 업로드합니다 (무료 플랜 파일당 25MB 제한).
 
+### QR 코드 가져오는 방법 (AI 없이도 가능)
+
+`build.py` 실행 후 아래 **2가지 방법**으로 바로 사용할 수 있습니다:
+1. **로컬 폴더에서 바로 꺼내기**: `site/qr/` 안에 프로젝트별 `site/qr/<slug>.png` 와 홈용 `site/qr/home.png` (Pillow 미설치 시 흰 배경 `.svg`)가 생성됩니다. 이력서, PPT, PDF에 그대로 삽입하세요.
+2. **QR 센터 페이지에서 다운로드 / 복사**: `--serve` 미리보기 중에는 `http://127.0.0.1:8090/qr/`, 배포 후에는 `https://<username>.github.io/qr/` (홈 하단 링크 제공)에서 **QR 저장** / **링크 복사**를 클릭하면 됩니다.
+
+> **팁**: QR 코드에는 `--base-url` 공개 주소가 담겨 있습니다. `slug` 와 URL이 같다면 나중에 내용·테마·영상을 수정해도 **QR 코드를 다시 만들 필요가 없습니다**.
+
 ---
 
 ## 기본 4가지 참고 테마 (참고용 · 작성자 미적 감각은 평범함 · 자유롭게 수정 가능)
