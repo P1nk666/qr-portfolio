@@ -1,0 +1,27 @@
+{
+  "owner": {
+    "name": "Your Name",
+    "title": "个人项目与竞赛作品集",
+    "subtitle": "扫码直达项目实机演示",
+    "base_url": "https://<your-username>.github.io"
+  },
+  "theme": "liquid-glass",
+  "projects": [
+    {
+      "slug": "project-01",
+      "eyebrow": "2026 某全国大学生工程创新大赛\n示例赛道名称",
+      "title": "示例项目名称",
+      "subtitle": "一句话说明你的系统定位与核心功能",
+      "summary": "这里放 80～130 字的精炼简介：说清楚解决什么场景、核心硬件/算法方案、以及最终实现的效果。手机扫码打开一屏即可完整看完，不用上下滑。",
+      "metrics": [
+        { "value": "±1 mm", "label": "定位精度" },
+        { "value": "1200 g", "label": "最大负载" },
+        { "value": "12.5 kg", "label": "整机重量" },
+        { "value": "200 Hz", "label": "控制频率" }
+      ],
+      "team": "示例战队",
+      "footer": "示例战队 · 示例大学",
+      "source_video": "raw_videos/demo.mp4"
+    }
+  ]
+}
