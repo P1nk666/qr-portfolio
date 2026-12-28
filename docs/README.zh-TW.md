@@ -41,7 +41,7 @@
    - **GitHub Pages（推薦）**：將 `site/` 內容推送到公開倉庫 `<你的帳號>.github.io` 的 `main` 分支。
    - **Cloudflare Pages**：直接拖曳上傳 `site/` 資料夾（免費版單檔上限 25MB）。
 
-### 如何取得二維碼（不用 AI 也能直接拿）
+### 如何取得二維碼
 
 執行完 `build.py` 後，有 **2 種最直接的方式**：
 1. **直接到本機資料夾拿**：開啟 `site/qr/`，`site/qr/<slug>.png` 是單一專案二維碼、`site/qr/home.png` 是總首頁二維碼（未安裝 `Pillow` 時會自動產生白底 `.svg` 向量檔，可直接放入履歷、PPT 或 PDF）。

@@ -41,7 +41,7 @@ https://github.com/P1nk666/qr-portfolio の AGENTS.md を読み、
    - **GitHub Pages（推奨）**：`site/` の中身を公開リポジトリ `<username>.github.io` の `main` ブランチへプッシュ。
    - **Cloudflare Pages**：`site/` フォルダをドラッグ＆ドロップ（無料枠 1ファイル25MB上限）。
 
-### QRコードの取得方法（AI不要）
+### QRコードの取得方法
 
 `build.py` 実行後、**2通りの方法**でそのまま取得できます：
 1. **ローカルフォルダから直接取得**：`site/qr/` を開くと、各作品用 `site/qr/<slug>.png` とホーム用 `site/qr/home.png`（Pillow 未導入時は白背景 `.svg`）が入っています。そのまま履歴書やスライド、PDFに貼れます。

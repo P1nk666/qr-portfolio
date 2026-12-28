@@ -41,7 +41,7 @@ Auf GitHub Pages (oder Cloudflare Pages) deployen, HTTP 200 & Range 206 prüfen 
    - **GitHub Pages (Empfohlen)**: Inhalt von `site/` nach `main` in das öffentliche Repo `<dein-name>.github.io` pushen.
    - **Cloudflare Pages**: Den Ordner `site/` hochladen (25 MB Limit je Datei im Free-Tarif).
 
-### So bekommst du deinen QR-Code (ohne KI)
+### So bekommst du deinen QR-Code
 
 Nach dem Ausführen von `build.py` gibt es **2 einfache Wege**:
 1. **Direkt im lokalen Ordner**: Öffne `site/qr/` — `site/qr/<slug>.png` führt zum jeweiligen Projekt und `site/qr/home.png` zur Startseite (ohne Pillow als `.svg` mit weißem Hintergrund). Direkt nutzbar in Lebenslauf, Folien oder PDF.

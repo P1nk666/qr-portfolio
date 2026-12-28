@@ -41,7 +41,7 @@ Publica en GitHub Pages (o Cloudflare Pages), verifica HTTP 200 y Range 206, y e
    - **GitHub Pages (Recomendado)**: Sube el contenido de `site/` a `main` en el repositorio público `<tu-usuario>.github.io`.
    - **Cloudflare Pages**: Arrastra la carpeta `site/` (límite gratuito de 25 MB por archivo).
 
-### Cómo obtener tu código QR (sin usar IA)
+### Cómo obtener tu código QR
 
 Después de ejecutar `build.py`, tienes **2 formas directas**:
 1. **Desde la carpeta local**: Abre `site/qr/` — `site/qr/<slug>.png` apunta a cada proyecto y `site/qr/home.png` a la página principal (o un `.svg` con fondo blanco si no instalaste Pillow). Listo para pegar en tu CV, PPT o PDF.

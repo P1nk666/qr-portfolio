@@ -41,7 +41,7 @@ Deploy to free GitHub Pages (or Cloudflare Pages), verify HTTP 200 and video Ran
    - **GitHub Pages (Recommended)**: Push the contents of `site/` to `main` in a public `<your-username>.github.io` repository.
    - **Cloudflare Pages**: Drag and drop the `site/` folder (25 MB per-file free limit; `build.py` targets ≤ 22 MB automatically).
 
-### How to Get Your QR Code (No AI Needed)
+### How to Get Your QR Code
 
 After running `build.py`, grab your QR code in either of **2 simple ways**:
 1. **From your local folder**: Open `site/qr/` — `site/qr/<slug>.png` links directly to a project page, and `site/qr/home.png` links to your portfolio home (or a white-backed `.svg` if Pillow isn't installed). Ready to drop straight into resumes, slide decks, or PDFs.
