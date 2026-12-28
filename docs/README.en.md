@@ -4,7 +4,7 @@
 
 **Turn any competition or project demo video into a free, instant-play mobile showcase page + high-res resume QR code.**
 
-`MIT License` · `Zero Server` · `Free Forever` · `iOS / Android / WeChat Ready` · `8 Languages` · `AI-Agent Friendly`
+`MIT License` · `Zero Server` · `Free Forever` · `Any Camera / Browser / WeChat Ready` · `8 Languages` · `AI-Agent Friendly`
 
 > **100% free** on GitHub Pages or Cloudflare Pages—no Raspberry Pi or cloud server required. Ships as a **single zero-frontend-dependency Python script** plus an AI runbook ([AGENTS.md](../AGENTS.md)) so any coding agent can configure, build, verify, and deploy it for you.
 
@@ -18,7 +18,7 @@ Open Claude Code, Cursor, Codex, or Antigravity and paste:
 
 ```text
 Read AGENTS.md from https://github.com/P1nk666/qr-portfolio (or my local clone),
-and turn my demo video into a free, mobile/WeChat-ready showcase page with a high-res QR code.
+and turn my demo video into a free showcase page with a high-res QR code that plays right away from any normal scan.
 Video path: <path to your video>
 Project details: <PPT/PDF or project title, event name, 4 key metrics, and a short summary>
 Theme: Show me the 4 reference themes (or create a custom CSS theme)
@@ -43,7 +43,7 @@ Deploy to free GitHub Pages (or Cloudflare Pages), verify HTTP 200 and video Ran
 
 ---
 
-## 4 Built-in Reference Themes (Customize Freely)
+## 4 Built-in Reference Themes (Reference-Only — author's design taste is average, customize freely)
 
 | Theme | Style | Best For |
 | :--- | :--- | :--- |

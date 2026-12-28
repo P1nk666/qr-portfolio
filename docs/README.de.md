@@ -4,7 +4,7 @@
 
 **Verwandle jedes Demovideo in eine kostenlose, sofort abspielbare Mobile-Seite + hochauflösenden Lebenslauf-QR-Code.**
 
-`MIT License` · `Ohne Server` · `100 % Kostenlos` · `iOS / Android / WeChat` · `8 Sprachen` · `KI-freundlich`
+`MIT License` · `Ohne Server` · `100 % Kostenlos` · `Kamera / Browser / WeChat` · `8 Sprachen` · `KI-freundlich`
 
 > **Dauerhaft kostenlos** über GitHub Pages oder Cloudflare Pages – ganz ohne eigenen Server. Enthält ein **einzelnes Python-Skript ohne Frontend-Abhängigkeiten** und eine Anleitung für KI-Assistenten ([AGENTS.md](../AGENTS.md)).
 
@@ -43,7 +43,7 @@ Auf GitHub Pages (oder Cloudflare Pages) deployen, HTTP 200 & Range 206 prüfen 
 
 ---
 
-## 4 Referenz-Themes (frei anpassbar)
+## 4 Referenz-Themes (nur als Vorlage, der Geschmack des Autors ist eher schlicht, frei anpassbar)
 
 | Theme | Stil | Geeignet für |
 | :--- | :--- | :--- |

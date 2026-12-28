@@ -4,7 +4,7 @@
 
 **Convierte cualquier video demo en una página móvil gratuita de reproducción instantánea + código QR en alta resolución para tu CV.**
 
-`MIT License` · `Sin servidor` · `100% Gratis` · `iOS / Android / WeChat` · `8 idiomas` · `Amigable con IA`
+`MIT License` · `Sin servidor` · `100% Gratis` · `Cámara / Navegador / WeChat` · `8 idiomas` · `Amigable con IA`
 
 > **Totalmente gratis** en GitHub Pages o Cloudflare Pages, sin servidor propio. Incluye un **único script de Python sin dependencias frontend** y una guía para agentes de IA ([AGENTS.md](../AGENTS.md)).
 
@@ -43,7 +43,7 @@ Publica en GitHub Pages (o Cloudflare Pages), verifica HTTP 200 y Range 206, y e
 
 ---
 
-## 4 temas de referencia incluidos (totalmente personalizables)
+## 4 temas de referencia incluidos (solo referencia, el gusto visual del autor es normalito, totalmente personalizables)
 
 | Tema | Estilo | Ideal para |
 | :--- | :--- | :--- |

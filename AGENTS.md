@@ -1,6 +1,6 @@
 # AGENTS.md — AI Execution Runbook for `qr-portfolio`
 
-You are helping a user turn one or more project/competition demo videos into a **100% free, zero-server, WeChat/mobile-ready one-screen showcase page + high-res resume QR code** hosted on GitHub Pages or Cloudflare Pages.
+You are helping a user turn one or more project/competition demo videos into a **100% free, zero-server, universal scan-and-play (phone camera, browser, WeChat, iOS/Android) one-screen showcase page + high-res resume QR code** hosted on GitHub Pages or Cloudflare Pages.
 
 Follow these steps end-to-end with minimal friction for the user. Never deploy to a private server/Raspberry Pi unless the user explicitly asks for it.
 
